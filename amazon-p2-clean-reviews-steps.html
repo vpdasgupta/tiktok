@@ -25,6 +25,8 @@ HOW TO CUSTOMIZE
   - deckId: unique kebab-case slug (remembers the learner's place per task)
   - steps[]: 3–6 steps. Strings may contain simple inline HTML (<b>, <code>, <a>).
   - sample: { label, kind: "text" | "code", body }   (omit if the step has none)
+    Add copy: "Copy text" (the button label) only when learners should paste the sample somewhere.
+    kind: "code" alone only sets a monospace box; it does not add a button.
   - items: [ "…", "…" ]   (optional) a numbered list shown right after the
     instruction, as a real <ol>. Use it for questions or ordered sub-steps; never
     fake a list with <br>.
@@ -117,12 +119,13 @@ const TASK = {
       ]
     },
     {
-      "title": "Add the headers and the country formula",
-      "instruction": "On the <code>Raw</code> tab, scroll right past column AB. Type <code>country</code> in <b>AC1</b>, <code>is_former</code> in <b>AD1</b> and <code>tenure_band</code> in <b>AE1</b>, spelled exactly like that. Then paste the formula below in <b>AC2</b> and fill it down to row 126: click AC2 and double-click the small blue square at its bottom-right corner.",
+      "title": "Add the country formula",
+      "instruction": "On the <code>Raw</code> tab, scroll right past column AB. The headers <code>country</code>, <code>is_former</code> and <code>tenure_band</code> are already in <b>AC1</b>, <b>AD1</b> and <b>AE1</b>. Leave them as they are. Paste the formula below in <b>AC2</b> and fill it down to row 126: click AC2 and double-click the small blue square at its bottom-right corner.",
       "sample": {
         "label": "Copy this formula into AC2",
         "kind": "code",
-        "body": "=IF(REGEXMATCH(U2,\", (ON|BC|AB|QC|MB|SK|NS|NB|NL|PE|YT|NT|NU)$\"),\"Canada\",IF(REGEXMATCH(U2,\", [A-Z]{2}$\"),\"US\",\"Other\"))"
+        "body": "=IF(REGEXMATCH(U2,\", (ON|BC|AB|QC|MB|SK|NS|NB|NL|PE|YT|NT|NU)$\"),\"Canada\",IF(REGEXMATCH(U2,\", [A-Z]{2}$\"),\"US\",\"Other\"))",
+        "copy": "Copy code"
       },
       "onTrack": "row 17 (review 16, Hamilton, ON) says <b>Canada</b>.",
       "stuck": [
@@ -135,7 +138,8 @@ const TASK = {
       "sample": {
         "label": "Copy this formula into AE2",
         "kind": "code",
-        "body": "=IF(ISNUMBER(SEARCH(\"less than 1 year\",G2)),\"<1 yr\",IF(OR(ISNUMBER(SEARCH(\"more than\",G2)),E2>=1),\"1+ yr\",\"Not stated\"))"
+        "body": "=IF(ISNUMBER(SEARCH(\"less than 1 year\",G2)),\"<1 yr\",IF(OR(ISNUMBER(SEARCH(\"more than\",G2)),E2>=1),\"1+ yr\",\"Not stated\"))",
+        "copy": "Copy code"
       },
       "onTrack": "row 17 says <b>TRUE</b> and <b>&lt;1 yr</b>.",
       "stuck": [
@@ -148,7 +152,8 @@ const TASK = {
       "sample": {
         "label": "Copy these into AG1",
         "kind": "code",
-        "body": "=COUNTIFS(AC2:AC126,\"US\")+COUNTIFS(AC2:AC126,\"Canada\")\n=COUNTIFS(AC2:AC126,\"US\",AD2:AD126,TRUE)+COUNTIFS(AC2:AC126,\"Canada\",AD2:AD126,TRUE)\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"=<1 yr\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"=<1 yr\")\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"1+ yr\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"1+ yr\")\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"Not stated\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"Not stated\")"
+        "body": "=COUNTIFS(AC2:AC126,\"US\")+COUNTIFS(AC2:AC126,\"Canada\")\n=COUNTIFS(AC2:AC126,\"US\",AD2:AD126,TRUE)+COUNTIFS(AC2:AC126,\"Canada\",AD2:AD126,TRUE)\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"=<1 yr\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"=<1 yr\")\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"1+ yr\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"1+ yr\")\n=COUNTIFS(AC2:AC126,\"US\",AE2:AE126,\"Not stated\")+COUNTIFS(AC2:AC126,\"Canada\",AE2:AE126,\"Not stated\")",
+        "copy": "Copy code"
       },
       "onTrack": "AG1 to AG5 show <b>101, 51, 24, 48, 29</b>, and three reviews you spot-check match the <code>Reviews</code> tab (<code>doc_id</code> is <code>gd_</code> plus the <code>review_id</code>).",
       "stuck": [
@@ -454,7 +459,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
     if (s.kind === "code") {
       const esc = s.body.replace(/&/g, "&amp;").replace(/</g, "&lt;");
       return `<div class="sample">${lbl}<pre role="region" tabindex="0" aria-labelledby="sl-${i}"><code>${esc}</code></pre>
-        <button type="button" class="copy-btn" data-copy="${i}">Copy code</button></div>`;
+        ${s.copy ? `<button type="button" class="copy-btn" data-copy="${i}">${s.copy}</button>` : ""}</div>`;
     }
     if (s.body.includes("\n")) {
       const lines = s.body.split("\n").filter(l => l.trim());
@@ -556,7 +561,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
       msg = "Code selected. Press Control+C or Command+C to copy.";
     }
     announce(msg);
-    setTimeout(() => b.textContent = "Copy code", 2500);
+    setTimeout(() => b.textContent = steps[+b.dataset.copy].sample.copy, 2500);
   });
 
   goTo(step, false);
