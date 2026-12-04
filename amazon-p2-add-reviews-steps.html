@@ -25,6 +25,8 @@ HOW TO CUSTOMIZE
   - deckId: unique kebab-case slug (remembers the learner's place per task)
   - steps[]: 3–6 steps. Strings may contain simple inline HTML (<b>, <code>, <a>).
   - sample: { label, kind: "text" | "code", body }   (omit if the step has none)
+    Add copy: "Copy text" (the button label) only when learners should paste the sample somewhere.
+    kind: "code" alone only sets a monospace box; it does not add a button.
   - items: [ "…", "…" ]   (optional) a numbered list shown right after the
     instruction, as a real <ol>. Use it for questions or ordered sub-steps; never
     fake a list with <br>.
@@ -104,16 +106,16 @@ const TASK = {
   "exampleUrl": "",
   "steps": [
     {
-      "title": "What you'll hand in",
+      "title": "What you'll do",
       "instruction": "Optional. Add <b>up to 5</b> new reviews of Amazon fulfillment centers to the <code>Raw</code> tab of your workbook, from a public site you can read without logging in. Real analysts often top up a dataset. Doing it once shows you how hard it is to keep every row consistent.",
       "sample": {
-        "label": "Your 1 submission",
+        "label": "At a glance",
         "kind": "text",
-        "body": "1. A view link to your workbook with 1 to 5 new rows on the Raw tab, or the word \"skipped\"\nTime: about 30 minutes, not counted in the step time"
+        "body": "1 to 5 new rows on the Raw tab of your workbook. Nothing to submit or share.\nTime: about 30 minutes, not counted in the step time"
       },
       "onTrack": "you've decided whether to do the stretch. Skipping is fine.",
       "stuck": [
-        "Short on time? Type \"skipped\" in the task box below and go to the next page."
+        "Short on time? Skip it and go to the next page."
       ]
     },
     {
@@ -154,23 +156,6 @@ const TASK = {
       "onTrack": "<code>country</code> shows US or Canada on every new row.",
       "stuck": [
         "A new row says Other? Its location must end in a comma and two capital letters, like <code>Dallas, TX</code>."
-      ]
-    },
-    {
-      "title": "Share and submit",
-      "instruction": "Submit 1 thing in the task box below the steps:",
-      "items": [
-        "<b>The link to your workbook</b>, if you did the stretch. Click <b>Share</b> (top right). Under General access choose <b>Anyone with the link</b>, role <b>Viewer</b>, then <b>Copy link</b>.",
-        "Or the word <b>skipped</b>, so your progress shows."
-      ],
-      "sample": {
-        "label": "Done when",
-        "kind": "text",
-        "body": "You added 1 to 5 rows from US or Canada locations written as City, ST.\nNone was posted on or before June 3, 2025.\nEach new row has the three formulas filled in and a source in column AF."
-      },
-      "onTrack": "you can tick all three lines, or you typed \"skipped\".",
-      "stuck": [
-        "Paste your link into a private (incognito) browser window. If it asks you to sign in, General access is still set to <i>Restricted</i>."
       ]
     }
   ]
@@ -414,7 +399,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
     if (s.kind === "code") {
       const esc = s.body.replace(/&/g, "&amp;").replace(/</g, "&lt;");
       return `<div class="sample">${lbl}<pre role="region" tabindex="0" aria-labelledby="sl-${i}"><code>${esc}</code></pre>
-        <button type="button" class="copy-btn" data-copy="${i}">Copy code</button></div>`;
+        ${s.copy ? `<button type="button" class="copy-btn" data-copy="${i}">${s.copy}</button>` : ""}</div>`;
     }
     if (s.body.includes("\n")) {
       const lines = s.body.split("\n").filter(l => l.trim());
@@ -516,7 +501,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
       msg = "Code selected. Press Control+C or Command+C to copy.";
     }
     announce(msg);
-    setTimeout(() => b.textContent = "Copy code", 2500);
+    setTimeout(() => b.textContent = steps[+b.dataset.copy].sample.copy, 2500);
   });
 
   goTo(step, false);
