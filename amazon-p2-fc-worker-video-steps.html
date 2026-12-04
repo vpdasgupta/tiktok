@@ -107,13 +107,13 @@ const TASK = {
   "steps": [
     {
       "title": "What you'll hand in",
-      "instruction": "Two moments from one video where an Amazon FC worker explains why people leave the job, or why they stay. You'll paste them as plain text in the task box. The captions of 8 videos are already on the <code>YouTube</code> tab of your workbook, so you don't need to search YouTube or copy transcripts.",
+      "instruction": "Two moments from one video where an Amazon FC worker explains why people leave the job, or why they stay. You'll mark both on the <code>YouTube</code> tab of your workbook, in two empty columns next to the captions. The captions of 8 videos are already there, so you don't need to search YouTube or copy transcripts.",
       "sample": {
         "label": "Your 1 submission",
         "kind": "text",
-        "body": "1. Two moments from one video, as plain text in the task box\nTime: about 30 minutes"
+        "body": "1. The link to your copy of the Amazon Employee Voice Workbook, with 2 rows marked on the YouTube tab\nTime: about 30 minutes"
       },
-      "onTrack": "you know you need one video, two moments and a <code>chunk_start_sec</code> for each.",
+      "onTrack": "you know you need one video and two marked rows on the <code>YouTube</code> tab.",
       "stuck": [
         "Can't find the <code>YouTube</code> tab? It's in your copy of the Amazon Employee Voice Workbook, next to <code>Reviews</code>."
       ]
@@ -158,32 +158,34 @@ const TASK = {
       ]
     },
     {
-      "title": "Write your two moments",
-      "instruction": "Copy each quote word for word from the <code>text</code> column, 1–2 sentences, keeping the captions' spelling. Mark it leave, stay or nearly left, and say why in one plain sentence. Here's the format, filled in from the Gin Ether video.",
+      "title": "Mark your two moments",
+      "instruction": "In each row you found, pick <b>leave</b>, <b>stay</b> or <b>nearly left</b> in <code>my_moment</code> (column F). In <code>why</code> (column G), write one plain sentence. Put a few of the speaker's words in quotes, copied exactly from <code>text</code>, so a reader can spot the moment in the 75-second chunk. Here are two rows from the Gin Ether video.",
       "sample": {
         "label": "Example: How To Survive Working At Amazon Warehouse, Gin Ether",
         "kind": "text",
-        "body": "Video: How To Survive Working At Amazon Warehouse, Gin Ether\nMoment 1 – chunk_start_sec: 382\nQuote: \"you want to mentally prepare yourself for your feet to be hurting for like the first two to three weeks that does not mean quit\"\nLeave or stay? Nearly left (stay)\nWhy: Foot pain in the first 2–3 weeks makes new hires think about quitting, and she says it passes.\nMoment 2 – chunk_start_sec: 534\nQuote: \"make sure you're getting familiar with this a toz app because this could really be the difference in whether you're going to stay at Amazon or leave Amazon\"\nLeave or stay? Stay\nWhy: Knowing the A to Z app (time off, benefits) helps people stay."
+        "body": "Row with chunk_start_sec 382\nmy_moment: nearly left\nwhy: Foot pain in the first 2–3 weeks makes new hires think about quitting, but she says it \"does not mean quit\".\nRow with chunk_start_sec 534\nmy_moment: stay\nwhy: Knowing the \"a toz app\" (A to Z, for time off and benefits) can decide \"whether you're going to stay at Amazon or leave\"."
       },
-      "onTrack": "your quotes are copied exactly (\"a toz\" is how the auto-captions wrote \"A to Z\") and each \"why\" is one plain sentence.",
+      "onTrack": "exactly two rows have <code>my_moment</code> filled in, and the quoted words match the <code>text</code> cell (\"a toz\" is how the auto-captions wrote \"A to Z\").",
       "stuck": [
-        "Auto-captions have no punctuation. Copy them as they are and stop at a natural break."
+        "No <code>my_moment</code> or <code>why</code> column? Your copy is older. Type <code>my_moment</code> in F1 and <code>why</code> in G1, then type leave, stay or nearly left yourself.",
+        "Auto-captions have no punctuation. Copy the words as they are."
       ]
     },
     {
-      "title": "Paste and submit",
+      "title": "Share and submit",
       "instruction": "Submit 1 thing in the task box below the steps:",
       "items": [
-        "<b>Your two moments</b>, pasted as plain text in the format from the last slide. No file or link needed."
+        "<b>The link to your copy of the Amazon Employee Voice Workbook.</b> It's the same link you shared in Step 3. Click <b>Share</b> (top right). Under General access choose <b>Anyone with the link</b>, role <b>Viewer</b>, then <b>Copy link</b>."
       ],
       "sample": {
         "label": "Done when",
         "kind": "text",
-        "body": "You watched one video from the list, other than the example video.\nEach moment has a chunk_start_sec that matches a row for that video.\nEach quote is 1–2 sentences, word for word, with no names of coworkers, managers or sites.\nEach moment is marked leave, stay or nearly left, with a one-sentence why."
+        "body": "You watched one video from the list, other than the example video.\nExactly 2 rows for that video on the YouTube tab have my_moment filled in.\nEach my_moment says leave, stay or nearly left.\nEach why is one sentence, quotes a few words exactly, and names no coworkers, managers or sites."
       },
       "onTrack": "you can tick all four lines.",
       "stuck": [
-        "A quote names a person or site? Cut that part, or pick a different moment."
+        "Paste your link into a private (incognito) browser window. If it asks you to sign in, General access is still set to <i>Restricted</i>.",
+        "Your why names a person or site? Cut that part, or pick a different moment."
       ]
     }
   ]
