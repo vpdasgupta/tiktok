@@ -25,6 +25,8 @@ HOW TO CUSTOMIZE
   - deckId: unique kebab-case slug (remembers the learner's place per task)
   - steps[]: 3–6 steps. Strings may contain simple inline HTML (<b>, <code>, <a>).
   - sample: { label, kind: "text" | "code", body }   (omit if the step has none)
+    Add copy: "Copy text" (the button label) only when learners should paste the sample somewhere.
+    kind: "code" alone only sets a monospace box; it does not add a button.
   - items: [ "…", "…" ]   (optional) a numbered list shown right after the
     instruction, as a real <ol>. Use it for questions or ordered sub-steps; never
     fake a list with <br>.
@@ -123,7 +125,7 @@ const TASK = {
     },
     {
       "title": "Open the Raw tab and look around",
-      "instruction": "Open your copy of the class workbook (you made it at the end of Step 2) and click the <code>Raw</code> tab. This is the data you'll clean in this step. Scroll for 5 minutes before you go on. Find <code>review_id</code>, <code>rating_overall</code> and <code>review_cons</code> before you go on.",
+      "instruction": "Open your copy of the Amazon Employee Voice Workbook (you made it at the end of Step 2) and click the <code>Raw</code> tab. This is the data you'll clean in this step. Scroll for 5 minutes before you go on. Find <code>review_id</code>, <code>rating_overall</code> and <code>review_cons</code> before you go on.",
       "sample": {
         "label": "What's in it",
         "kind": "text",
@@ -411,7 +413,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
     if (s.kind === "code") {
       const esc = s.body.replace(/&/g, "&amp;").replace(/</g, "&lt;");
       return `<div class="sample">${lbl}<pre role="region" tabindex="0" aria-labelledby="sl-${i}"><code>${esc}</code></pre>
-        <button type="button" class="copy-btn" data-copy="${i}">Copy code</button></div>`;
+        ${s.copy ? `<button type="button" class="copy-btn" data-copy="${i}">${s.copy}</button>` : ""}</div>`;
     }
     if (s.body.includes("\n")) {
       const lines = s.body.split("\n").filter(l => l.trim());
@@ -513,7 +515,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
       msg = "Code selected. Press Control+C or Command+C to copy.";
     }
     announce(msg);
-    setTimeout(() => b.textContent = "Copy code", 2500);
+    setTimeout(() => b.textContent = steps[+b.dataset.copy].sample.copy, 2500);
   });
 
   goTo(step, false);
