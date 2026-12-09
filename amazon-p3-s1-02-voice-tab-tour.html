@@ -182,30 +182,15 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
     <button type="button" class="restart" id="restart"><span aria-hidden="true">↺ </span>Start over</button>
   </div>
   <div class="slides">
-<section class="slide" aria-label="Slide 1 of 5" hidden><p class="eyebrow auto">Your workbook</p>
+<section class="slide" aria-label="Slide 1 of 3" hidden><p class="eyebrow auto">Your workbook</p>
 <h2 class="lead auto" tabindex="-1">Both sources already sit in one table: <em>the Voice tab.</em></h2>
 <figure class="sheet auto d1"><img src="amazon-p3-s1-02-voice-tab-view.png" width="1156" height="334"
   alt="The Voice tab of the workbook. Columns A to I: doc_id, source, text, is_former, tenure_band, rating_overall, sentiment, theme, hand_check. Rows 2 to 102 are Glassdoor reviews (doc_ids gd_1, gd_2 and so on, source glassdoor). Rows 103 to 200 are YouTube chunks (doc_ids like yt_62WAxBAB5r0_0, source youtube), with columns D to F blank. Columns G to I are empty on every row."></figure>
-<p class="auto d2 small"><b>Rows 2 to 102:</b> the 101 Glassdoor reviews you cleaned in Project 2. <b>Rows 103 to 200:</b> 98 caption chunks from 8 FC worker videos. Nothing to combine. It's done for you.</p></section>
-<section class="slide" aria-label="Slide 2 of 5" hidden><p class="eyebrow">The columns</p>
-<h2 class="lead" tabindex="-1">Every row has the same core columns. Tap each one to see what it holds.</h2>
-<ul class="rv"><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvA0"><span class="k">A</span> doc_id<span class="rvp" id="rvA0" hidden>A unique ID per row. <code>gd_33</code> is review 33. <code>yt_62WAxBAB5r0_77</code> is the chunk of video 62WAxBAB5r0 that starts at second 77.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvB1"><span class="k">B</span> source<span class="rvp" id="rvB1" hidden><code>glassdoor</code> or <code>youtube</code>. One formula can count both sources and split them by this column.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvC2"><span class="k">C</span> text<span class="rvp" id="rvC2" hidden>The original words. A review is its summary, then Pros, Cons and Advice joined. A chunk is its captions.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvD–F3"><span class="k">D–F</span> Glassdoor only<span class="rvp" id="rvD–F3" hidden><code>is_former</code>, <code>tenure_band</code>, <code>rating_overall</code>. Blank on YouTube rows, and that's fine.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvG4"><span class="k">G</span> sentiment<span class="rvp" id="rvG4" hidden>Empty for now. You fill it in Step 3.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvH–I5"><span class="k">H–I</span> theme, hand_check<span class="rvp" id="rvH–I5" hidden>Empty. You fill them in Project 4.</span></button></li></ul></section>
-<section class="slide" aria-label="Slide 3 of 5" hidden><p class="eyebrow">Stack or join?</p>
-<h2 class="lead" tabindex="-1">The Voice tab <em>stacks</em> the two sources. Joining is different.</h2>
-<div class="two">
-  <div class="card"><h3>Stack: add rows</h3><div class="mini" aria-hidden="true"><span class="g">Glassdoor rows</span><span class="y">YouTube rows</span></div>
-    <p class="small">Works when both describe the same kind of thing, here a piece of employee feedback.</p></div>
-  <div class="card"><h3>Join: add columns</h3><div class="mini side" aria-hidden="true"><span class="g">Reviews</span><span class="y">+ site headcount</span></div>
-    <p class="small">Adds columns from another table using a shared ID, like adding a site's headcount to each of its reviews.</p></div>
-</div>
-<ul class="qs"><li class="q" data-a="join" data-right="You&#x27;re adding a column (the title) by matching a shared ID, the video. That&#x27;s a join." data-wrong="Stacking adds rows. Here you&#x27;d add a column by matching each chunk to its video."><p class="qt" id="w1q1">You want each YouTube chunk to show its video's title, which lives in another table. Stack or join?</p><div class="row" role="group" aria-labelledby="w1q1"><button type="button" class="pick" data-v="stack" aria-pressed="false">Stack</button><button type="button" class="pick" data-v="join" aria-pressed="false">Join</button></div><p class="res"></p></li></ul></section>
-<section class="slide" aria-label="Slide 4 of 5" hidden><p class="eyebrow auto">Need a video's title?</p>
-<h2 class="lead auto" tabindex="-1">The <em>YouTube tab</em> holds the same 98 chunks, with more detail.</h2>
-<figure class="sheet auto d1"><img src="amazon-p3-s1-02-youtube-tab-view.png" width="1060" height="234"
-  alt="The YouTube tab of the workbook. Columns: A doc_id, B title, C video_url, D chunk_start_sec, E text. Columns B to D are highlighted as the extra detail the Voice tab doesn't have. Row 2 is chunk yt_62WAxBAB5r0_0, from the video 'Why I quit my new job at an Amazon warehouse after 4 days', starting at second 0. Rows 3 to 5 are the same video at seconds 77, 156 and 231."></figure>
-<ul class="chips auto d2"><li>title</li><li>video_url</li><li>chunk_start_sec</li></ul>
-<p class="auto d3">Use it to see which video a chunk came from, or to jump to that moment in the video.</p></section>
-<section class="slide" aria-label="Slide 5 of 5" hidden><p class="eyebrow">Quick check</p>
+<p class="auto d2 small"><b>Rows 2 to 102:</b> the 101 Glassdoor reviews you cleaned in Project 2. <b>Rows 103 to 200:</b> 98 caption chunks from 8 FC worker videos.</p></section>
+<section class="slide" aria-label="Slide 2 of 3" hidden><p class="eyebrow auto">The columns</p>
+<h2 class="lead auto" tabindex="-1">Three things to know about the columns.</h2>
+<ul class="three"><li class="auto d1"><b>C, text: never overwrite</b>The original words. You'll quote them, and the AI reads them in Step 3.</li><li class="auto d2"><b>D–F: Glassdoor only</b><code>is_former</code>, <code>tenure_band</code>, <code>rating_overall</code>. Blank on YouTube rows, and that's fine.</li><li class="auto d3"><b>G–I: yours to fill</b><code>sentiment</code> in Step 3. <code>theme</code> and <code>hand_check</code> in Project 4.</li></ul></section>
+<section class="slide" aria-label="Slide 3 of 3" hidden><p class="eyebrow">Quick check</p>
 <h2 class="lead" tabindex="-1">Two questions before you count anything.</h2>
 <ul class="qs">
 <li class="q" data-a="y" data-right="Rows 103 to 200 are YouTube chunks." data-wrong="Glassdoor is rows 2 to 102. Row 150 is past that."><p class="qt" id="w1q2">Row 150 of the Voice tab. Which source is it?</p><div class="row" role="group" aria-labelledby="w1q2"><button type="button" class="pick" data-v="g" aria-pressed="false">Glassdoor</button><button type="button" class="pick" data-v="y" aria-pressed="false">YouTube</button></div><p class="res"></p></li>
