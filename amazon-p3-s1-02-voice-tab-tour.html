@@ -65,6 +65,8 @@ a:hover{color:var(--text)}
 .fwd{width:76px;height:76px;border-radius:50%;border:0;background:var(--grad);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 0 #0B5FB8}
 .fwd svg{width:32px;height:32px}
 .fwd:hover{filter:brightness(1.12)}
+.hand{position:absolute;width:52px;height:58px;z-index:9;pointer-events:none;opacity:0;transition:opacity .3s}
+.hand.on{opacity:1}
 /* staged fade-in, re-played each time a slide opens */
 .auto{opacity:0;transform:translateY(12px)}
 .slide.play .auto{animation:up .6s ease forwards}
@@ -72,8 +74,10 @@ a:hover{color:var(--text)}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
  .fwd.bob{animation:bob 1.4s ease-in-out 3}
+ .hand.on{animation:tap 1.4s ease-in-out 3}
 }
 @keyframes bob{50%{transform:translateX(8px)}}
+@keyframes tap{0%,100%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(-6px,-10px) rotate(-12deg)}}
 @media (max-width:640px){
  .w{padding:10px 16px 18px}
  .split,.cards.c3{grid-template-columns:1fr}
@@ -104,6 +108,9 @@ a:hover{color:var(--text)}
 .res{font-size:15px!important;margin:0}
 .res:empty{display:none}
 .res b{color:var(--lime)}
+/* rebuilt sheet view (gen-p3-sheet-views.py) */
+.sheet{margin:0;width:100%;max-width:760px;min-width:0}
+.sheet img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:#fff}
 /* stacked rows graphic */
 .stackg{display:grid;gap:8px}
 .blk{border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;border:2px solid var(--blue);background:rgba(26,152,255,.10)}
@@ -195,10 +202,9 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
 </div>
 <ul class="qs"><li class="q" data-a="join" data-right="You&#x27;re adding a column (the title) by matching a shared ID, the video. That&#x27;s a join." data-wrong="Stacking adds rows. Here you&#x27;d add a column by matching each chunk to its video."><p class="qt" id="w1q1">You want each YouTube chunk to show its video's title, which lives in another table. Stack or join?</p><div class="row" role="group" aria-labelledby="w1q1"><button type="button" class="pick" data-v="stack" aria-pressed="false">Stack</button><button type="button" class="pick" data-v="join" aria-pressed="false">Join</button></div><p class="res"></p></li></ul></section>
 <section class="slide" aria-label="Slide 4 of 5" hidden><p class="eyebrow auto">Need a video's title?</p>
-<div class="split">
-  <h2 class="lead auto" tabindex="-1">The <em>YouTube tab</em> holds the same 98 chunks, with more detail.</h2>
-  <span class="ic big auto d1" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="24" height="22" rx="3"/><path d="M28 17l8-5v16l-8-5z"/></svg></span>
-</div>
+<h2 class="lead auto" tabindex="-1">The <em>YouTube tab</em> holds the same 98 chunks, with more detail.</h2>
+<figure class="sheet auto d1"><img src="amazon-p3-s1-02-youtube-tab-view.png" width="1060" height="234"
+  alt="The YouTube tab of the workbook. Columns: A doc_id, B title, C video_url, D chunk_start_sec, E text. Columns B to D are highlighted as the extra detail the Voice tab doesn't have. Row 2 is chunk yt_62WAxBAB5r0_0, from the video 'Why I quit my new job at an Amazon warehouse after 4 days', starting at second 0. Rows 3 to 5 are the same video at seconds 77, 156 and 231."></figure>
 <ul class="chips auto d2"><li>title</li><li>video_url</li><li>chunk_start_sec</li></ul>
 <p class="auto d3">Use it to see which video a chunk came from, or to jump to that moment in the video.</p></section>
 <section class="slide" aria-label="Slide 5 of 5" hidden><p class="eyebrow">Quick check</p>
