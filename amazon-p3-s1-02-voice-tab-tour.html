@@ -109,7 +109,7 @@ a:hover{color:var(--text)}
 .res:empty{display:none}
 .res b{color:var(--lime)}
 /* rebuilt sheet view (gen-p3-sheet-views.py) */
-.sheet{margin:0;width:100%;max-width:760px;min-width:0}
+.sheet{margin:0;width:100%;max-width:700px;min-width:0}
 .sheet img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:#fff}
 /* stacked rows graphic */
 .stackg{display:grid;gap:8px}
@@ -184,11 +184,9 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
   <div class="slides">
 <section class="slide" aria-label="Slide 1 of 5" hidden><p class="eyebrow auto">Your workbook</p>
 <h2 class="lead auto" tabindex="-1">Both sources already sit in one table: <em>the Voice tab.</em></h2>
-<div class="stackg auto d1" role="list">
-  <div class="blk" role="listitem"><span class="ic badge" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5l4.4 9.2 10 1.3-7.3 6.9 1.9 9.9L20 27.5l-9 4.8 1.9-9.9-7.3-6.9 10-1.3z"/></svg></span><div><b>Rows 2 to 102 · Glassdoor</b><span>The 101 reviews you cleaned in Project 2 (US and Canada)</span></div></div>
-  <div class="blk yt" role="listitem"><span class="ic badge" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="4" y="9" width="24" height="22" rx="3"/><path d="M28 17l8-5v16l-8-5z"/></svg></span><div><b>Rows 103 to 200 · YouTube</b><span>98 caption chunks from 8 FC worker videos, about 75 seconds each</span></div></div>
-</div>
-<p class="auto d2 muted">199 rows, one under the other. Nothing to combine. It's done for you.</p></section>
+<figure class="sheet auto d1"><img src="amazon-p3-s1-02-voice-tab-view.png" width="1156" height="334"
+  alt="The Voice tab of the workbook. Columns A to I: doc_id, source, text, is_former, tenure_band, rating_overall, sentiment, theme, hand_check. Rows 2 to 102 are Glassdoor reviews (doc_ids gd_1, gd_2 and so on, source glassdoor). Rows 103 to 200 are YouTube chunks (doc_ids like yt_62WAxBAB5r0_0, source youtube), with columns D to F blank. Columns G to I are empty on every row."></figure>
+<p class="auto d2 small"><b>Rows 2 to 102:</b> the 101 Glassdoor reviews you cleaned in Project 2. <b>Rows 103 to 200:</b> 98 caption chunks from 8 FC worker videos. Nothing to combine. It's done for you.</p></section>
 <section class="slide" aria-label="Slide 2 of 5" hidden><p class="eyebrow">The columns</p>
 <h2 class="lead" tabindex="-1">Every row has the same core columns. Tap each one to see what it holds.</h2>
 <ul class="rv"><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvA0"><span class="k">A</span> doc_id<span class="rvp" id="rvA0" hidden>A unique ID per row. <code>gd_33</code> is review 33. <code>yt_62WAxBAB5r0_77</code> is the chunk of video 62WAxBAB5r0 that starts at second 77.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvB1"><span class="k">B</span> source<span class="rvp" id="rvB1" hidden><code>glassdoor</code> or <code>youtube</code>. One formula can count both sources and split them by this column.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvC2"><span class="k">C</span> text<span class="rvp" id="rvC2" hidden>The original words. A review is its summary, then Pros, Cons and Advice joined. A chunk is its captions.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvD–F3"><span class="k">D–F</span> Glassdoor only<span class="rvp" id="rvD–F3" hidden><code>is_former</code>, <code>tenure_band</code>, <code>rating_overall</code>. Blank on YouTube rows, and that's fine.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvG4"><span class="k">G</span> sentiment<span class="rvp" id="rvG4" hidden>Empty for now. You fill it in Step 3.</span></button></li><li><button type="button" class="rvb" aria-expanded="false" aria-controls="rvH–I5"><span class="k">H–I</span> theme, hand_check<span class="rvp" id="rvH–I5" hidden>Empty. You fill them in Project 4.</span></button></li></ul></section>
