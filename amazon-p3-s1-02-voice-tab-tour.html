@@ -65,8 +65,6 @@ a:hover{color:var(--text)}
 .fwd{width:76px;height:76px;border-radius:50%;border:0;background:var(--grad);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 0 #0B5FB8}
 .fwd svg{width:32px;height:32px}
 .fwd:hover{filter:brightness(1.12)}
-.hand{position:absolute;width:52px;height:58px;z-index:9;pointer-events:none;opacity:0;transition:opacity .3s}
-.hand.on{opacity:1}
 /* staged fade-in, re-played each time a slide opens */
 .auto{opacity:0;transform:translateY(12px)}
 .slide.play .auto{animation:up .6s ease forwards}
@@ -74,10 +72,8 @@ a:hover{color:var(--text)}
 @keyframes up{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
  .fwd.bob{animation:bob 1.4s ease-in-out 3}
- .hand.on{animation:tap 1.4s ease-in-out 3}
 }
 @keyframes bob{50%{transform:translateX(8px)}}
-@keyframes tap{0%,100%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(-6px,-10px) rotate(-12deg)}}
 @media (max-width:640px){
  .w{padding:10px 16px 18px}
  .split,.cards.c3{grid-template-columns:1fr}
@@ -214,7 +210,6 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
 <p class="nexthint"><span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 6v26M10 22l10 10 10-10"/></svg></span><span>Done? Click the platform's <b>Next</b> button below this box.</span></p></section>
   </div>
   <div class="foot"><button type="button" class="fwd" id="fwd" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#0F141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-  <svg class="hand" id="hand" viewBox="0 0 58 64" aria-hidden="true"><path d="M22 6 c0-3.5 6-3.5 6 0 v22 l2-1 c0-3.5 6-3.5 6 0 v2 c0-3.5 6-3.5 6 0 v3 c0-3.5 6-3.5 6 0 v12 c0 10-6 16-15 16 h-5 c-6 0-9-3-12-8 l-8-13 c-2-3 2-6 5-3 l6 6 z" fill="#F5F3EF" stroke="#0F141A" stroke-width="3" stroke-linejoin="round"/><path d="M28 30v8M36 31v7M44 33v6" stroke="#0F141A" stroke-width="2"/></svg>
   <div class="sr-only" role="status" aria-live="polite" id="status"></div>
 </main>
 <script>window.W = {};
@@ -241,7 +236,7 @@ W.init = () => {
   if (W.extraInit) W.extraInit();
 };
 W.reset = resetAll;
-W.cue = {1: '.rvb', 2: '.pick', 4: '.pick'};</script>
+</script>
 <script>
 (() => {
   const $ = s => document.querySelector(s);
@@ -251,33 +246,15 @@ W.cue = {1: '.rvb', 2: '.pick', 4: '.pick'};</script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#dots').innerHTML = slides.map(() => '<span class="dot"></span>').join('');
   const dots = [...document.querySelectorAll('.dot')];
-  const back = $('#back'), fwd = $('#fwd'), hand = $('#hand'), wrap = $('.w');
-  const cued = new Set();
-  let cur = 0, handT;
+  const back = $('#back'), fwd = $('#fwd');
+  let cur = 0, bobT;
   W.announce = t => { $('#status').textContent = ''; setTimeout(() => $('#status').textContent = t, 60); };
 
-  function handAt(el) {
-    if (!el || !el.offsetParent) return;
-    const r = el.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    hand.style.left = Math.min(r.left - w.left + r.width * .62, w.width - 56) + 'px';
-    hand.style.top = Math.min(r.top - w.top + r.height * .45, w.height - 62) + 'px';
-    hand.classList.remove('on'); void hand.offsetWidth; hand.classList.add('on');
-  }
   function cue(delay) {
-    clearTimeout(handT); hand.classList.remove('on');
-    const sel = W.cue && W.cue[cur];
-    const target = sel && !cued.has(cur) ? slides[cur].querySelector(sel) : (cur < N - 1 ? fwd : null);
-    if (!target) return;
-    handT = setTimeout(() => {
-      handAt(target);
-      if (target === fwd) { fwd.classList.remove('bob'); void fwd.offsetWidth; fwd.classList.add('bob'); }
-    }, delay);
+    clearTimeout(bobT);
+    if (cur >= N - 1) return;
+    bobT = setTimeout(() => { fwd.classList.remove('bob'); void fwd.offsetWidth; fwd.classList.add('bob'); }, delay);
   }
-  // a click on a slide's cue target clears its cue and moves the hand to the forward arrow
-  slides.forEach((s, i) => s.addEventListener('click', e => {
-    const sel = W.cue && W.cue[i];
-    if (sel && e.target.closest(sel) && !cued.has(i)) { cued.add(i); cue(2200); }
-  }));
 
   function go(i, focus) {
     cur = Math.max(0, Math.min(N - 1, i));
@@ -292,8 +269,7 @@ W.cue = {1: '.rvb', 2: '.pick', 4: '.pick'};</script>
   }
   back.onclick = () => go(cur - 1, true);
   fwd.onclick = () => go(cur + 1, true);
-  $('#restart').onclick = () => { cued.clear(); if (W.reset) W.reset(reduce); go(0, true); };
-  addEventListener('resize', () => hand.classList.remove('on'));
+  $('#restart').onclick = () => { if (W.reset) W.reset(reduce); go(0, true); };
   if (W.init) W.init(reduce);
   go(0, false);
 })();
