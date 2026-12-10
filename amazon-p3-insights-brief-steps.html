@@ -25,6 +25,8 @@ HOW TO CUSTOMIZE
   - deckId: unique kebab-case slug (remembers the learner's place per task)
   - steps[]: 3–6 steps. Strings may contain simple inline HTML (<b>, <code>, <a>).
   - sample: { label, kind: "text" | "code", body }   (omit if the step has none)
+    Add copy: "Copy text" (the button label) only when learners should paste the sample somewhere.
+    kind: "code" alone only sets a monospace box; it does not add a button.
   - items: [ "…", "…" ]   (optional) a numbered list shown right after the
     instruction, as a real <ol>. Use it for questions or ordered sub-steps; never
     fake a list with <br>.
@@ -126,14 +128,16 @@ const TASK = {
     },
     {
       "title": "Check whether a topic is praise or complaint",
-      "instruction": "Count your word in the Pros and the Cons of the <code>Raw</code> tab, using the <code>country</code> column you built in Project 2. Paste this in any empty cell and swap \"physical\" for your word. For cons, change both <code>X2:X126</code> to <code>Y2:Y126</code>.",
+      "instruction": "Count your word in the Pros and the Cons of the <code>Raw</code> tab. Column X is <code>review_pros</code> and column Y is <code>review_cons</code>: what each reviewer wrote in the Pros and Cons boxes. Column AC is the <code>country</code> column you built in Project 2, so the formula counts only the 101 US and Canada reviews. Paste this in any empty cell and swap \"physical\" for your word. For cons, change both <code>X2:X126</code> to <code>Y2:Y126</code>.",
       "sample": {
         "label": "Pros count for \"physical\"",
         "kind": "code",
-        "body": "=COUNTIFS(AC2:AC126,\"US\",X2:X126,\"*physical*\")+COUNTIFS(AC2:AC126,\"Canada\",X2:X126,\"*physical*\")"
+        "body": "=COUNTIFS(AC2:AC126,\"US\",X2:X126,\"*physical*\")+COUNTIFS(AC2:AC126,\"Canada\",X2:X126,\"*physical*\")",
+        "copy": "Copy code"
       },
       "onTrack": "for \"physical\" you get 0 in the pros and 15 in the cons, and you've counted your own word both ways.",
       "stuck": [
+        "Getting 0 in both? Column AC is empty in your copy. Paste the Project 2 country formula into AC2 and fill it down to AC126: <code>=IF(REGEXMATCH(U2,\", (ON|BC|AB|QC|MB|SK|NS|NB|NL|PE|YT|NT|NU)$\"),\"Canada\",IF(REGEXMATCH(U2,\", [A-Z]{2}$\"),\"US\",\"Other\"))</code>",
         "Different numbers for \"physical\"? Check your <code>country</code> column says exactly US and Canada."
       ]
     },
@@ -455,7 +459,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
     if (s.kind === "code") {
       const esc = s.body.replace(/&/g, "&amp;").replace(/</g, "&lt;");
       return `<div class="sample">${lbl}<pre role="region" tabindex="0" aria-labelledby="sl-${i}"><code>${esc}</code></pre>
-        <button type="button" class="copy-btn" data-copy="${i}">Copy code</button></div>`;
+        ${s.copy ? `<button type="button" class="copy-btn" data-copy="${i}">${s.copy}</button>` : ""}</div>`;
     }
     if (s.body.includes("\n")) {
       const lines = s.body.split("\n").filter(l => l.trim());
@@ -557,7 +561,7 @@ document.documentElement.dataset.theme = TASK.theme || "light";
       msg = "Code selected. Press Control+C or Command+C to copy.";
     }
     announce(msg);
-    setTimeout(() => b.textContent = "Copy code", 2500);
+    setTimeout(() => b.textContent = steps[+b.dataset.copy].sample.copy, 2500);
   });
 
   goTo(step, false);
