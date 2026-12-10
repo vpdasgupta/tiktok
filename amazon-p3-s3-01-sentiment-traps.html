@@ -108,6 +108,9 @@ a:hover{color:var(--text)}
 .res{font-size:15px!important;margin:0}
 .res:empty{display:none}
 .res b{color:var(--lime)}
+/* rebuilt sheet view (gen-p3-sheet-views.py) */
+.sheet{margin:0;width:100%;max-width:700px;min-width:0}
+.sheet img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:#fff}
 /* stacked rows graphic */
 .stackg{display:grid;gap:8px}
 .blk{border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;border:2px solid var(--blue);background:rgba(26,152,255,.10)}
@@ -186,13 +189,13 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
   <div class="card"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="18" rx="4"/><circle cx="15" cy="21" r="2"/><circle cx="25" cy="21" r="2"/><path d="M20 12V6M17 6h6M4 19v5M36 19v5"/></svg></span> YouTube: AI label</h3><p class="small">Videos have no stars. An AI chat tool reads each chunk and returns positive, neutral or negative. You check a sample by hand.</p></div>
 </div>
 <p class="small">Because the methods differ, the two percentages aren't measured the same way. You can compare them, but say so every time.</p></section>
-<section class="slide" aria-label="Slide 2 of 5" hidden><p class="eyebrow auto">Why not a word-scoring tool?</p>
-<h2 class="lead auto" tabindex="-1">An earlier version used VADER, a tool that adds up positive and negative words. <em>Then we tested it.</em></h2>
+<section class="slide" aria-label="Slide 2 of 5" hidden><p class="eyebrow auto">Test the tool first</p>
+<h2 class="lead auto" tabindex="-1">A word-scoring tool adds up positive and negative words. <em>Test it against the stars</em> before you trust it.</h2>
 <ul class="stats cards c3 auto d1" style="grid-template-columns:1fr 1fr">
-  <li class="card"><span><b style="font-size:34px;color:var(--lime)">5 of 15</b><br>one- and two-star reviews that VADER called negative</span></li>
+  <li class="card"><span><b style="font-size:34px;color:var(--lime)">5 of 15</b><br>one- and two-star reviews that a popular word-scoring tool (VADER) called negative</span></li>
   <li class="card"><span><b style="font-size:34px;color:var(--lime)">1 of 18</b><br>chunks it called negative in "My 6 Months Journey in Amazon was HELL | I QUIT"</span></li>
 </ul>
-<p class="auto d2">Every Glassdoor review has a Pros box, so even unhappy reviewers write nice words. <b>Before you trust any tool, test it against something you already know.</b></p></section>
+<p class="auto d2">Every Glassdoor review has a Pros box, so even unhappy reviewers write nice words. That's why you label Glassdoor from the stars themselves. <b>Before you trust any tool, test it against something you already know.</b></p></section>
 <section class="slide" aria-label="Slide 3 of 5" hidden><p class="eyebrow">You be the labeler</p>
 <h2 class="lead" tabindex="-1">Language is messy, even for an AI. Label these.</h2>
 <ul class="qs">
