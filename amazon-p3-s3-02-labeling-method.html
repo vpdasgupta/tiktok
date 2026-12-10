@@ -108,6 +108,9 @@ a:hover{color:var(--text)}
 .res{font-size:15px!important;margin:0}
 .res:empty{display:none}
 .res b{color:var(--lime)}
+/* rebuilt sheet view (gen-p3-sheet-views.py) */
+.sheet{margin:0;width:100%;max-width:700px;min-width:0}
+.sheet img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;background:#fff}
 /* stacked rows graphic */
 .stackg{display:grid;gap:8px}
 .blk{border-radius:12px;padding:12px 16px;display:flex;gap:14px;align-items:center;border:2px solid var(--blue);background:rgba(26,152,255,.10)}
@@ -196,6 +199,7 @@ code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;bac
 <section class="slide" aria-label="Slide 4 of 6" hidden><p class="eyebrow">Check the AI by hand</p>
 <h2 class="lead" tabindex="-1">Read 10 chunks yourself. The bar is <em>8 of 10</em> agreeing with the AI.</h2>
 <p>Rows 105, 115, 125 and so on up to 195. Decide your own label for each, then compare with column G.</p>
+<p class="small muted">This is a quick 10-row check with the same bar as the 16 of 20 from Project 2. You'll do the full 20-row check when you tag themes in Project 4.</p>
 <ul class="qs"><li class="q" data-a="fix" data-right="Below 8 of 10, tighten the definitions in the prompt (say what counts as neutral, for example), re-run, and check again." data-wrong="6 of 10 is below the bar. Sharpen the prompt&#x27;s definitions, re-run the batches, and check again."><p class="qt" id="w6q2">Your hand check agrees on 6 of 10. What do you do?</p><div class="row" role="group" aria-labelledby="w6q2"><button type="button" class="pick" data-v="use" aria-pressed="false">Use the labels anyway</button><button type="button" class="pick" data-v="fix" aria-pressed="false">Sharpen the prompt and re-run</button></div><p class="res"></p></li></ul></section>
 <section class="slide" aria-label="Slide 5 of 6" hidden><p class="eyebrow">AI labels, Sheets counts</p>
 <h2 class="lead" tabindex="-1">Sheets does every count. Put the method <em>on the chart</em>.</h2>
