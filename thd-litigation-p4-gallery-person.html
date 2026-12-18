@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduce the person: sample slides</title>
+<meta name="description" content="Sample slides for The Home Depot tort reform final presentation: Introduce the person. Sample content only, from the fictional Upright Display case.">
+<style>
+:root{--o:#F96302;--o-text:#A8420A;--ink:#1B1B1B;--char:#232323;--muted:#595959;--cream:#FFF4EA;--peach:#FFE3CC;--paper:#FFFFFF;--grey:#F3F3F1;--line:#D6D3CF;--focus:#1A56DB}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto;padding:12px 12px 16px}
+h1{font-size:1.05rem;margin:0 0 10px;color:var(--o-text);letter-spacing:.06em;text-transform:uppercase}
+.item{container-type:inline-size;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.item[hidden]{display:none}
+.cap{padding:12px 14px 4px;min-height:132px}
+.cap h2{font-size:1.1rem;margin:0 0 .25rem}
+.cap p{margin:.2rem 0;font-size:.98rem}
+.cap .seen{color:var(--muted);font-size:.9rem}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.nav button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:.45rem .95rem;cursor:pointer;min-height:44px}
+.nav button:hover{background:var(--cream)}
+.nav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.picks{display:flex;gap:6px;flex-wrap:wrap}
+.picks button{min-width:44px;padding:.45rem .7rem}
+.picks button[aria-current="true"]{background:var(--o);border-color:var(--ink);border-width:3px;text-decoration:underline;text-underline-offset:3px}
+.count{margin-left:auto;color:var(--muted);font-size:.95rem}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 10px}
+.top h1{margin:0}
+.newwin{color:var(--o-text);font-weight:700;font-size:.95rem}
+.newwin:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+/* ---------- slide canvas ---------- */
+.slide{position:relative;aspect-ratio:16/9;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-size:max(2.45cqw,1.029rem);line-height:1.25;border-bottom:1px solid var(--line)}
+.slide .pad{position:relative;flex:1;padding:5.5cqw 6cqw}
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:max(1.7cqw,0.714rem);color:var(--o-text);margin:0 0 1cqw}
+.dark .eyebrow{color:var(--o)}
+.t1{font-weight:800;font-size:max(5.4cqw,2.268rem);line-height:1.05;margin:0}
+.t2{font-weight:800;font-size:max(3.5cqw,1.470rem);line-height:1.1;margin:0 0 2cqw}
+.sub{font-size:max(2.2cqw,0.924rem);margin:1.6cqw 0 0;max-width:70%}
+.small{font-size:max(1.8cqw,0.756rem)}
+.src{margin:2.4cqw 0 0;font-size:max(1.6cqw,0.672rem);color:var(--muted)}
+.dark{background:var(--char);color:#fff}
+.dark .src{color:#C9C9C9}
+.cream{background:var(--cream)}
+.logo{position:absolute;right:4cqw;top:4cqw;width:6.5cqw;height:6.5cqw;background:var(--o);color:var(--ink);font-weight:800;font-size:max(1.25cqw,0.525rem);display:grid;place-items:center;text-align:center;line-height:1.05}
+.bar-left{position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:var(--o)}
+.takeaway{position:absolute;left:0;right:0;bottom:0;background:var(--char);color:#fff;padding:1.6cqw 6cqw;font-weight:700;font-size:max(2cqw,0.840rem)}
+.box{border:.25cqw solid var(--ink);padding:1.8cqw}
+.card{background:#fff;border:.2cqw solid var(--line);padding:1.8cqw;border-radius:.6cqw}
+.row{display:flex;gap:2cqw}
+.col{flex:1}
+.tag{display:inline-block;font-weight:800;font-size:max(1.4cqw,0.588rem);letter-spacing:.06em;padding:.4cqw 1cqw;background:var(--o);color:var(--ink)}
+.tag.ghost{background:transparent;border:.2cqw solid #8A8A8A;color:var(--muted)}
+.tag.ink{background:var(--char);color:#fff}
+.dark .tag.ghost{color:#C9C9C9}
+.big{font-weight:800;font-size:max(9cqw,3.780rem);line-height:.95;color:var(--o);margin:0}
+.num{font-weight:800;font-size:max(5.6cqw,2.352rem);line-height:1;color:var(--o-text);margin:0 0 1cqw}
+.dark .num{color:var(--o)}
+ul.s{margin:.6cqw 0 0;padding-left:2.2cqw}
+ul.s li{margin:.4cqw 0}
+.ring{display:inline-block;border:.4cqw solid #AD1457;border-radius:50%;padding:.3cqw 1.2cqw;margin:0 -.4cqw}
+.note{font-weight:800;color:#AD1457;font-size:max(2.2cqw,0.924rem);margin:0}
+.tier{flex:1;padding:1.6cqw;border:.25cqw solid var(--line);background:#fff}
+.tier.pick{border-color:var(--ink);background:var(--peach)}
+.check{font-weight:800}
+table.cmp{border-collapse:collapse;width:100%;font-size:max(1.9cqw,0.798rem)}
+table.cmp th,table.cmp td{border:.15cqw solid var(--line);padding:1.8cqw 1.6cqw;text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--char);color:#fff}
+table.cmp th.us{background:var(--o);color:var(--ink)}
+/* litigation additions */
+.mock{background:var(--char);color:#fff;border:.5cqw solid var(--ink);border-radius:.8cqw;padding:1.8cqw 2cqw;box-shadow:0 .8cqw 0 #8A8A8A}
+.mock .lbl{font-size:max(1.5cqw,0.630rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9C9C9;margin:0 0 1cqw}
+.mock .ring{border-color:#FF8FB8}
+.statute{background:#fff;border:.25cqw solid var(--ink);border-left:1.2cqw solid var(--ink);padding:2cqw 2.4cqw;font-family:Georgia,"Times New Roman",serif;font-size:max(2.3cqw,0.966rem);line-height:1.45}
+.statute .cite{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:max(1.6cqw,0.672rem);letter-spacing:.06em;text-transform:uppercase;margin:0 0 1cqw;color:var(--muted)}
+.hl{background:var(--peach);border-bottom:.45cqw solid var(--o-text);font-weight:700;padding:0 .3cqw}
+.steps{display:flex;gap:1cqw;font-weight:800;font-size:max(1.9cqw,0.798rem)}
+.steps span{flex:1}
+footer{padding:36px 0 60px;color:var(--muted);font-size:.9rem}
+</style></head>
+<body><main class="wrap">
+<div class="top"><h1>Introduce the person · sample slides</h1><a class="newwin" href="thd-litigation-p4-gallery-person.html" target="_blank" rel="noopener">Open in a new window</a></div>
+<section class="carousel" aria-roledescription="carousel" aria-label="Sample slides: Introduce the person">
+<div class="vh">The goal: the legal team cares about one person before they see a number. The person can be Ruth Calder, labeled as an example character, or someone real who shares their story with permission.</div>
+<div class="nav">
+<button type="button" class="prev"><span aria-hidden="true">←</span> Previous</button>
+<div class="picks" role="group" aria-label="Choose a sample" aria-describedby="kbd-hint"><button type="button" aria-label="A: Person card (example character, labeled)" title="A: Person card (example character, labeled)">A</button><button type="button" aria-label="B: Someone you know, in their own words" title="B: Someone you know, in their own words">B</button><button type="button" aria-label="C: Real voices, with sources" title="C: Real voices, with sources">C</button><button type="button" aria-label="D: What they see, with the problem circled" title="D: What they see, with the problem circled">D</button></div>
+<button type="button" class="next">Next <span aria-hidden="true">→</span></button>
+<span class="count" aria-hidden="true"></span>
+</div>
+<p class="vh" id="kbd-hint">Left and right arrow keys also change the sample.</p>
+<div class="item" role="group" aria-roledescription="slide" aria-label="1 of 4: A: Person card (example character, labeled)" data-name="A: Person card (example character, labeled)"><div class="slide cream">
+          <div class="pad">
+            <p class="t2">Meet Ruth Calder</p>
+            <div class="row" style="min-height:56%">
+              <div class="dark" style="flex:.9;padding:2cqw">
+                <p style="font-weight:800;font-size:max(3cqw,1.260rem);margin:0 0 .6cqw">RUTH CALDER</p>
+                <p style="color:var(--o);font-weight:700;margin:0 0 .8cqw">64, retired school-bus driver</p>
+                <ul class="s" style="color:#E8E8E8"><li>No lost wages</li></ul>
+              </div>
+              <div class="card" style="flex:1.1">
+                <p style="font-weight:800;margin:0 0 1cqw">What happened to her</p>
+                <p style="margin:0">Three 45-pound display panels tipped onto her, causing a concussion and a torn rotator cuff.</p>
+              </div>
+            </div>
+            <p class="src">Example character from the program's fictional Upright Display case</p>
+          </div>
+        </div>
+        <div class="cap">
+          <h2>A · Person card (example character, labeled)</h2>
+          <p>A dark card with who she is, next to what happened to her. Because Ruth is an example character, she gets a label and no made-up quote.</p>
+          <p class="seen">Seen in: a Pro Xtra deck that opened on a contractor card.</p>
+        </div></div><div class="item" role="group" aria-roledescription="slide" aria-label="2 of 4: B: Someone you know, in their own words" data-name="B: Someone you know, in their own words" hidden><div class="slide">
+          <div class="pad">
+            <div class="row" style="min-height:100%;align-items:center">
+              <div style="flex:1;align-self:stretch;min-height:30cqw;background:var(--grey);border:.25cqw solid var(--ink);display:grid;place-items:center;position:relative">
+                <svg aria-hidden="true" viewBox="0 0 100 100" style="width:62%;height:62%"><circle cx="50" cy="34" r="17" fill="#8A8A8A"/><path d="M18 92c2-22 16-34 32-34s30 12 32 34z" fill="#8A8A8A"/></svg>
+                <span class="small" style="position:absolute;bottom:1.4cqw;color:var(--muted)">[Your photo or drawing]</span>
+              </div>
+              <div style="flex:1.2">
+                <div style="background:var(--o);color:var(--ink);padding:2cqw;font-weight:800;font-size:max(2.6cqw,1.092rem);line-height:1.2">"[A quote from someone you know about an injury and the bills that followed]"</div>
+                <p style="margin:1.4cqw 0 0;font-weight:700">[First name], [how you know them]</p>
+                <p class="small" style="color:var(--muted);margin:.4cqw 0 0">Shared with their permission</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">
+          <h2>B · Someone you know, in their own words</h2>
+          <p>A photo or simple drawing next to one thing they really said about an injury and its bills, in a bold quote block. Real quotes only, with permission.</p>
+          <p class="seen">Seen in: a services deck that opened with the presenter's grandfather and a $40 fee.</p>
+        </div></div><div class="item" role="group" aria-roledescription="slide" aria-label="3 of 4: C: Real voices, with sources" data-name="C: Real voices, with sources" hidden><div class="slide">
+          <span class="bar-left" aria-hidden="true"></span>
+          <div class="pad" style="padding-left:9cqw">
+            <p class="t2">Two Sides Testified</p>
+            <div class="row" style="margin-top:2cqw">
+              <div class="card col" style="border-top:1cqw solid var(--ink);min-height:27cqw;display:flex;flex-direction:column;justify-content:space-between"><div><span class="tag ink">DEFENSE SIDE</span><p style="font-weight:800;font-size:max(2.8cqw,1.176rem);line-height:1.2;margin:1.2cqw 0 0">"[Real public testimony on a damages bill, word for word]"</p></div><p class="small" style="color:var(--muted);margin:1cqw 0 0">Source: [hearing], [date]</p></div>
+              <div class="card col" style="border-top:1cqw solid var(--o);min-height:27cqw;display:flex;flex-direction:column;justify-content:space-between"><div><span class="tag">CUSTOMER SIDE</span><p style="font-weight:800;font-size:max(2.8cqw,1.176rem);line-height:1.2;margin:1.2cqw 0 0">"[Testimony from the other side of the same bill, word for word]"</p></div><p class="small" style="color:var(--muted);margin:1cqw 0 0">Source: [hearing], [date]</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">
+          <h2>C · Real voices, with sources</h2>
+          <p>Two short quotes from real public testimony on a damages bill, one from each side. Name the hearing and date under each so the legal team knows they're real.</p>
+          <p class="seen">Seen in: an installations deck that put two customer reviews beside a store photo.</p>
+        </div></div><div class="item" role="group" aria-roledescription="slide" aria-label="4 of 4: D: What they see, with the problem circled" data-name="D: What they see, with the problem circled" hidden><div class="slide">
+          <div class="pad" style="display:flex;flex-direction:column">
+            <p class="t2">The Number the Jury Hears</p>
+            <div class="row" style="flex:1;align-items:center;gap:3cqw">
+              <div class="mock" style="flex:1.35">
+                <p class="lbl">Closing argument (mock slide)</p>
+                <p style="font-weight:800;font-size:max(3.6cqw,1.512rem);line-height:1.4;margin:0">$[amount] <span class="ring">for every day<span class="vh"> (circled)</span></span> of the rest of her life</p>
+              </div>
+              <div style="flex:1">
+                <svg aria-hidden="true" viewBox="0 0 20 10" style="width:6cqw;display:block;margin-bottom:.6cqw"><path d="M19 5H4M8 1 3 5l5 4" stroke="#AD1457" stroke-width="1.4" fill="none"/></svg>
+                <p class="note" style="font-size:max(2.8cqw,1.176rem)">This is the gap</p>
+              </div>
+            </div>
+            <p class="src">From the fictional Upright Display case file</p>
+          </div>
+        </div>
+        <div class="cap">
+          <h2>D · What they see, with the problem circled</h2>
+          <p>Show what your person's jury would see, and circle the exact words where the problem is.</p>
+          <p class="seen">Seen in: a Pro Xtra deck that circled the stock count on a real product page.</p>
+        </div></div>
+<div class="live vh" aria-live="polite" aria-atomic="true"></div>
+</section>
+<p class="vh">Sample content only. Replace every bracket with your own work.</p>
+</main>
+<script>
+(function(){
+  var root=document.querySelector('.carousel'), items=[].slice.call(root.querySelectorAll('.item')),
+      picks=[].slice.call(root.querySelectorAll('.picks button')), live=root.querySelector('.live'),
+      count=root.querySelector('.count'), i=0;
+  function show(n, announce){
+    i=(n+items.length)%items.length;
+    items.forEach(function(el,k){ el.hidden = k!==i; });
+    picks.forEach(function(b,k){ if(k===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    count.textContent=(i+1)+' of '+items.length;
+    if(announce) live.textContent='Sample '+(i+1)+' of '+items.length+': '+items[i].getAttribute('data-name');
+  }
+  root.querySelector('.prev').addEventListener('click',function(){show(i-1,true);});
+  root.querySelector('.next').addEventListener('click',function(){show(i+1,true);});
+  picks.forEach(function(b,k){ b.addEventListener('click',function(){show(k,true);}); });
+  root.addEventListener('keydown',function(e){
+    if(e.target.closest('.nav') && !(e.altKey||e.ctrlKey||e.metaKey)){ if(e.key==='ArrowRight'){show(i+1,true);e.preventDefault();} if(e.key==='ArrowLeft'){show(i-1,true);e.preventDefault();} }
+  });
+  show(0,false);
+})();
+</script>
+</body></html>
