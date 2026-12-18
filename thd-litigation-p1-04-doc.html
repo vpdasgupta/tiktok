@@ -138,6 +138,19 @@ fieldset.selfcheck legend{font-size:17px;font-weight:700;padding:0 4px}
 .panel ul,.panel ol{margin:0;padding:0 0 0 22px}
 .panel.example{background:var(--panel)}
 .anim .panel.in{animation:fbin .35s cubic-bezier(.2,.7,.2,1)}
+/* recap slide */
+.rcp{list-style:none;counter-reset:r;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.rcp li{counter-increment:r;position:relative;padding:6px 0 0 62px;font-size:21px;line-height:1.4;color:var(--body);min-height:46px}
+.rcp li::before{content:counter(r);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#1A1A1A;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.useband{margin:24px 0 0;background:var(--panel);border-left:6px solid var(--orange);border-radius:6px;padding:14px 18px}
+.ublab{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.useband p:last-child{margin:0;font-size:19px;line-height:1.45;color:var(--ink)}
+/* media: animated mockup beside the slide's content */
+.withmedia{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:minmax(0,1fr);gap:24px}
+.wm-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.media{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.media img{display:block;width:420px;height:270px;border-radius:10px;border:1px solid var(--line);background:#EDE7E3}
+.gifbtn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 /* progress line */
 .progress{position:absolute;left:0;right:0;top:-1px;height:4px}
 .progress span{display:block;height:100%;width:0;background:var(--orange)}
@@ -150,7 +163,7 @@ fieldset.selfcheck legend{font-size:17px;font-weight:700;padding:0 4px}
 @keyframes fbin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes settle{0%{transform:scale(.96)}100%{transform:scale(1)}}
 .anim .slide.play .rv{animation:rv .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms)}
-.anim .slide.play .step::before{animation:pop .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 160ms)}
+.anim .slide.play .rcp li::before,.anim .slide.play .step::before{animation:pop .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 160ms)}
 .anim .slide.play .steps.arrows .step:not(:last-child)::after{animation:draw .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 320ms)}
 .anim .slide.play .bar{animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 180ms)}
 .anim .fb.in,.anim .cap.in,.anim .status.in{animation:fbin .35s cubic-bezier(.2,.7,.2,1)}
@@ -167,70 +180,89 @@ fieldset.selfcheck legend{font-size:17px;font-weight:700;padding:0 4px}
 <div class="canvas" role="region" aria-roledescription="slide deck" aria-label="Add to your research doc: Apply It: Economic Damages">
 <h1 class="sr-only">Add to your research doc: Apply It: Economic Damages</h1>
 <section class="slide" tabindex="0" aria-labelledby="h0">
-<div class="top"><p class="eyebrow">Step 1 of 7 · Open</p><p class="count" aria-hidden="true">1 of 8</p></div>
-<h2 id="h0" tabindex="-1">Open your research doc</h2>
+<div class="top"><p class="eyebrow">Recap</p><p class="count" aria-hidden="true">1 of 9</p></div>
+<h2 id="h0" tabindex="-1">What you learned</h2>
+<ol class="rcp"><li><strong>Economic damages have a receipt.</strong> The fights: billed vs. paid, letters of protection, future care.</li><li><strong>Florida's 2023 change.</strong> Past-care evidence focuses on what was paid; letters of protection are disclosed.</li><li><strong>In the Upright Display,</strong> $165,000 billed vs. $27,600 paid, and the bills are small next to a $9.5M demand.</li></ol>
+<div class="useband"><p class="ublab">How you'll use it in Project 1</p><p>Write Apply It: Economic Damages: what Florida showed, who says so, and 2–3 questions for your state.</p></div>
+<p class="hint">Next: add it to your research doc, one step at a time.</p>
+</section>
+<section class="slide" tabindex="0" aria-labelledby="h1" hidden>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">2 of 9</p></div>
+<h2 id="h1" tabindex="-1">Open your research doc</h2>
 <p class="lede">It's the Google Doc you made on <strong>Meet Your Lane</strong>. It already has your <strong>My Lane</strong> section and your <strong>Source Log</strong>.</p>
-<div class="copybox"><p class="cblab" id="cl0_0">Your doc's name</p><pre class="cbtext" aria-labelledby="cl0_0">THD_TortReformResearch_&lt;YourName&gt;</pre><div class="row"><button type="button" class="btn copytxt">Copy the doc name</button><p class="status"></p></div></div>
+<div class="withmedia"><div class="wm-main">
+<div class="copybox"><p class="cblab" id="cl1_0">Your doc's name</p><pre class="cbtext" aria-labelledby="cl1_0">THD_TortReformResearch_&lt;YourName&gt;</pre><div class="row"><button type="button" class="btn copytxt">Copy the doc name</button><p class="status"></p></div></div>
 <div class="discs">
-<button type="button" class="disc" id="db0_0" aria-expanded="false" aria-controls="pn0_0">Show me how</button>
-<button type="button" class="disc" id="db0_1" aria-expanded="false" aria-controls="pn0_1">I'm stuck</button>
+<button type="button" class="disc" id="db1_0" aria-expanded="false" aria-controls="pn1_0">Show me how</button>
+<button type="button" class="disc" id="db1_1" aria-expanded="false" aria-controls="pn1_1">I'm stuck</button>
 </div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel" id="pn0_0" role="region" aria-labelledby="db0_0" hidden><h3>Show me how</h3>
+<div class="panel" id="pn1_0" role="region" aria-labelledby="db1_0" hidden><h3>Show me how</h3>
 <ol><li>Copy the name with the button above.</li><li>Open Google Drive and paste it into the search bar, with your own name in place of <strong>YourName</strong>.</li><li>Open the doc and go to the end. Every page adds its own section below the last one.</li></ol>
 </div>
-<div class="panel" id="pn0_1" role="region" aria-labelledby="db0_1" hidden><h3>I'm stuck</h3>
+<div class="panel" id="pn1_1" role="region" aria-labelledby="db1_1" hidden><h3>I'm stuck</h3>
 <ul><li><strong>Can't find the doc?</strong> Search Google Drive for just <strong>THD_TortReformResearch</strong>.</li><li><strong>Never made it?</strong> Create it now, as on <strong>Meet Your Lane</strong>: a Google Doc with this name. Add your My Lane section first.</li><li><strong>Still stuck?</strong> Message your program manager.</li></ul>
 </div>
 </div>
-</section>
-<section class="slide" tabindex="0" aria-labelledby="h1" hidden>
-<div class="top"><p class="eyebrow">Step 2 of 7 · Heading</p><p class="count" aria-hidden="true">2 of 8</p></div>
-<h2 id="h1" tabindex="-1">Add the heading</h2>
-<p class="lede">At the end of your doc, start a new section under this exact heading.</p>
-<div class="copybox"><p class="cblab" id="cl1_0">Exact heading</p><pre class="cbtext" aria-labelledby="cl1_0">Apply It: Economic Damages</pre><div class="row"><button type="button" class="btn copytxt">Copy the heading</button><p class="status"></p></div></div>
-<p class="note">Use these exact words. You'll pull this section into your <strong>Questions for My State</strong> later.</p>
-<div class="discs">
-<button type="button" class="disc" id="db1_0" aria-expanded="false" aria-controls="pn1_0">Show me how</button>
-<button type="button" class="disc" id="db1_1" aria-expanded="false" aria-controls="pn1_1">How to tell if it's right</button>
-</div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel" id="pn1_0" role="region" aria-labelledby="db1_0" hidden><h3>Show me how</h3>
-<ol><li>Click at the end of your doc and start a new line.</li><li>Paste the heading (Ctrl+V, or Cmd+V on Mac).</li><li>Keep the cursor on that line and pick a heading style from the style menu in the toolbar (it shows <em>Normal text</em>). Use the same style as your My Lane heading.</li></ol>
 </div>
-<div class="panel" id="pn1_1" role="region" aria-labelledby="db1_1" hidden><h3>How to tell if it's right</h3>
-<ul><li>It reads exactly <strong>Apply It: Economic Damages</strong>, with nothing added.</li><li>It starts a new section below your earlier ones, not inside one of them.</li><li>It looks like your other section headings.</li></ul>
-</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-1-open.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-1-open.gif" data-gif="thd-litigation-p1-04-doc/step-1-open.gif" data-png="thd-litigation-p1-04-doc/step-1-open.png" width="420" height="270" alt="Animated mockup: in a file list, THD_TortReformResearch is typed into the search box, the file THD_TortReformResearch_YourName appears and is clicked, and the research doc opens showing its My Lane and Source Log sections."></picture><button type="button" class="gifbtn">Pause animation</button></figure>
 </div>
 </section>
 <section class="slide" tabindex="0" aria-labelledby="h2" hidden>
-<div class="top"><p class="eyebrow">Step 3 of 7 · Paste</p><p class="count" aria-hidden="true">3 of 8</p></div>
-<h2 id="h2" tabindex="-1">Paste the lines</h2>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">3 of 9</p></div>
+<h2 id="h2" tabindex="-1">Add the heading</h2>
+<p class="lede">At the end of your doc, start a new section under this exact heading.</p>
+<div class="withmedia"><div class="wm-main">
+<div class="copybox"><p class="cblab" id="cl2_0">Exact heading</p><pre class="cbtext" aria-labelledby="cl2_0">Apply It: Economic Damages</pre><div class="row"><button type="button" class="btn copytxt">Copy the heading</button><p class="status"></p></div></div>
+<p class="note">Use these exact words. You'll pull this section into your <strong>Questions for My State</strong> later.</p>
+<div class="discs">
+<button type="button" class="disc" id="db2_0" aria-expanded="false" aria-controls="pn2_0">Show me how</button>
+<button type="button" class="disc" id="db2_1" aria-expanded="false" aria-controls="pn2_1">How to tell if it's right</button>
+</div><div class="panels" role="group" aria-label="Help panels">
+<div class="panel" id="pn2_0" role="region" aria-labelledby="db2_0" hidden><h3>Show me how</h3>
+<ol><li>Click at the end of your doc and start a new line.</li><li>Paste the heading (Ctrl+V, or Cmd+V on Mac).</li><li>Keep the cursor on that line and pick a heading style from the style menu in the toolbar (it shows <em>Normal text</em>). Use the same style as your My Lane heading.</li></ol>
+</div>
+<div class="panel" id="pn2_1" role="region" aria-labelledby="db2_1" hidden><h3>How to tell if it's right</h3>
+<ul><li>It reads exactly <strong>Apply It: Economic Damages</strong>, with nothing added.</li><li>It starts a new section below your earlier ones, not inside one of them.</li><li>It looks like your other section headings.</li></ul>
+</div>
+</div>
+</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-2-heading.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-2-heading.gif" data-gif="thd-litigation-p1-04-doc/step-2-heading.gif" data-png="thd-litigation-p1-04-doc/step-2-heading.png" width="420" height="270" alt="Animated mockup: in the research doc, the cursor goes to the end, Apply It: Economic Damages is pasted on a new line, the text is selected, and Heading 2 is picked from the style menu."></picture><button type="button" class="gifbtn">Pause animation</button></figure>
+</div>
+</section>
+<section class="slide" tabindex="0" aria-labelledby="h3" hidden>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">4 of 9</p></div>
+<h2 id="h3" tabindex="-1">Paste the lines</h2>
 <p class="lede">Paste these six lines under your heading. You'll fill them in on the next slide.</p>
-<div class="copybox"><p class="cblab" id="cl2_0">The lines to fill in</p><pre class="cbtext" aria-labelledby="cl2_0">What Florida showed:
+<div class="withmedia"><div class="wm-main">
+<div class="copybox"><p class="cblab" id="cl3_0">The lines to fill in</p><pre class="cbtext" aria-labelledby="cl3_0">What Florida showed:
 Who says so:
 Question for my state:
 Question for my state:
 Question for my state:
 The other side would ask:</pre><div class="row"><button type="button" class="btn copytxt">Copy the lines</button><p class="status"></p></div></div>
 <div class="discs">
-<button type="button" class="disc" id="db2_0" aria-expanded="false" aria-controls="pn2_0">Show me how</button>
+<button type="button" class="disc" id="db3_0" aria-expanded="false" aria-controls="pn3_0">Show me how</button>
 </div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel" id="pn2_0" role="region" aria-labelledby="db2_0" hidden><h3>Show me how</h3>
+<div class="panel" id="pn3_0" role="region" aria-labelledby="db3_0" hidden><h3>Show me how</h3>
 <ol><li>Copy the lines with the button above.</li><li>Click on the line under your heading.</li><li>Paste (Ctrl+V, or Cmd+V on Mac). Keep the labels exactly as they are.</li></ol>
 </div>
 </div>
+</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-3-paste.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-3-paste.gif" data-gif="thd-litigation-p1-04-doc/step-3-paste.gif" data-png="thd-litigation-p1-04-doc/step-3-paste.png" width="420" height="270" alt="Animated mockup: the six template lines are pasted under the Apply It: Economic Damages heading: What Florida showed, Who says so, three Question for my state lines, and The other side would ask."></picture><button type="button" class="gifbtn">Pause animation</button></figure>
+</div>
 </section>
-<section class="slide" tabindex="0" aria-labelledby="h3" hidden>
+<section class="slide" tabindex="0" aria-labelledby="h4" hidden>
 <!-- VERIFY: § 768.0427 example line (plan §6 item 1). -->
-<div class="top"><p class="eyebrow">Step 4 of 7 · Fill in</p><p class="count" aria-hidden="true">4 of 8</p></div>
-<h2 id="h3" tabindex="-1">Fill in each line</h2>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">5 of 9</p></div>
+<h2 id="h4" tabindex="-1">Fill in each line</h2>
 <p class="lede">Type after each colon, in your own words. Your question from the slides above can be your first <strong>Question for my state</strong>.</p>
-<ul class="tips"><li><strong>What Florida showed:</strong> one thing Florida's 2023 change did.</li><li><strong>Who says so:</strong> who published it: the law itself or a summary, defense-side or customer-side. Don't know yet? Write <strong>?</strong>.</li><li><strong>Question for my state:</strong> 2–3 questions about your state, from your side, that research can answer. You'll answer them in Project 2.</li><li><strong>The other side would ask:</strong> the question the opposing side would want answered.</li></ul>
-<p class="note">Two findings? Paste the <strong>What Florida showed:</strong> and <strong>Who says so:</strong> lines again, right under the first pair.</p>
+<div class="withmedia"><div class="wm-main">
+<ul class="tips"><li><strong>What Florida showed:</strong> one thing Florida's 2023 change did. Two findings? Paste this line and the next one again.</li><li><strong>Who says so:</strong> who published it: the law itself or a summary, defense-side or customer-side. Don't know yet? Write <strong>?</strong>.</li><li><strong>Question for my state:</strong> 2–3 questions about your state, from your side, that research can answer. You'll answer them in Project 2.</li><li><strong>The other side would ask:</strong> the question the opposing side would want answered.</li></ul>
 <div class="discs">
-<button type="button" class="disc" id="db3_0" aria-expanded="false" aria-controls="pn3_0">Compare with the example</button>
-<button type="button" class="disc" id="db3_1" aria-expanded="false" aria-controls="pn3_1">I'm stuck</button>
+<button type="button" class="disc" id="db4_0" aria-expanded="false" aria-controls="pn4_0">Compare with the example</button>
+<button type="button" class="disc" id="db4_1" aria-expanded="false" aria-controls="pn4_1">I'm stuck</button>
 </div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel example" id="pn3_0" role="region" aria-labelledby="db3_0" hidden><h3>Compare with the example</h3>
+<div class="panel example" id="pn4_0" role="region" aria-labelledby="db4_0" hidden><h3>Compare with the example</h3>
 <p><strong>Example (defense side):</strong></p>
 <p><strong>What Florida showed:</strong> Since 2023, Florida juries hear what was actually paid for past medical care, not just the full bill.</p>
 <p><strong>Who says so:</strong> Fla. Stat. § 768.0427 (the law itself, a primary source)</p>
@@ -242,37 +274,44 @@ The other side would ask:</pre><div class="row"><button type="button" class="btn
 <p><strong>The other side would ask:</strong> If the jury only sees what Medicare paid, who gets the benefit of that discount?</p>
 <p>On the customer side, the same line might read: <strong>Question for my state:</strong> Can the defense tell the jury that treatment was paid through a letter of protection, and could that make jurors doubt the treatment was needed?</p>
 </div>
-<div class="panel" id="pn3_1" role="region" aria-labelledby="db3_1" hidden><h3>I'm stuck</h3>
+<div class="panel" id="pn4_1" role="region" aria-labelledby="db4_1" hidden><h3>I'm stuck</h3>
 <ul><li><strong>Can't tell who says so?</strong> Write <strong>?</strong> and log it in your Source Log. A named gap is a finding, not a failure.</li><li><strong>Question too broad, or not about your state?</strong> Try the pattern "Does my state ___?" or "How does my state ___?"</li><li><strong>Not sure what the other side would ask?</strong> Flip one of your lines using the other side's values from <strong>Meet Your Lane</strong>. The defense side argues for proportionality, predictability and transparency. The customer side argues for fair compensation, accountability and access to justice.</li><li><strong>Still stuck?</strong> Message your program manager.</li></ul>
 </div>
 </div>
+</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-4-fill.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-4-fill.gif" data-gif="thd-litigation-p1-04-doc/step-4-fill.gif" data-png="thd-litigation-p1-04-doc/step-4-fill.png" width="420" height="270" alt="Animated mockup: example answers are typed after three colons. What Florida showed: Since 2023, Florida juries hear what was actually paid for past medical care, not just the full bill. Who says so: Fla. Stat. § 768.0427 (the law itself, a primary source). Question for my state: Does my state&#x27;s jury see what was billed, what was paid, or both?"></picture><button type="button" class="gifbtn">Pause animation</button></figure>
+</div>
 </section>
-<section class="slide" tabindex="0" aria-labelledby="h4" hidden>
+<section class="slide" tabindex="0" aria-labelledby="h5" hidden>
 <!-- VERIFY: Fla. Stat. § 768.0427 and the official Florida statutes site (plan §6 item 1). -->
-<div class="top"><p class="eyebrow">Step 5 of 7 · Log</p><p class="count" aria-hidden="true">5 of 8</p></div>
-<h2 id="h4" tabindex="-1">Add a Source Log row for every claim</h2>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">6 of 9</p></div>
+<h2 id="h5" tabindex="-1">Add a Source Log row for every claim</h2>
 <p class="lede">Go to your <strong>Source Log</strong>, the table you set up on <strong>Think Like a Lawyer: Check Every Source</strong>. Add one row for each claim you relied on above.</p>
-<div class="copybox"><p class="cblab" id="cl4_0">The five columns</p><pre class="cbtext" aria-labelledby="cl4_0">Claim | Where I found it | Original opened? | Citation | Verified through</pre><div class="row"><button type="button" class="btn copytxt">Copy the columns</button><p class="status"></p></div></div>
+<div class="withmedia"><div class="wm-main">
+<div class="copybox"><p class="cblab" id="cl5_0">The five columns</p><pre class="cbtext" aria-labelledby="cl5_0">Claim | Where I found it | Original opened? | Citation | Verified through</pre><div class="row"><button type="button" class="btn copytxt">Copy the columns</button><p class="status"></p></div></div>
 <p class="note">Write <strong>?</strong> in any column you can't fill yet.</p>
 <div class="discs">
-<button type="button" class="disc" id="db4_0" aria-expanded="false" aria-controls="pn4_0">Compare with the example</button>
-<button type="button" class="disc" id="db4_1" aria-expanded="false" aria-controls="pn4_1">I'm stuck</button>
+<button type="button" class="disc" id="db5_0" aria-expanded="false" aria-controls="pn5_0">Compare with the example</button>
+<button type="button" class="disc" id="db5_1" aria-expanded="false" aria-controls="pn5_1">I'm stuck</button>
 </div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel example" id="pn4_0" role="region" aria-labelledby="db4_0" hidden><h3>Compare with the example</h3>
+<div class="panel example" id="pn5_0" role="region" aria-labelledby="db5_0" hidden><h3>Compare with the example</h3>
 <p><strong>Claim:</strong> Florida juries now hear what was actually paid for past medical care.</p>
 <p><strong>Where I found it:</strong> a law-firm blog (defense side)</p>
 <p><strong>Original opened?:</strong> Yes</p>
 <p><strong>Citation:</strong> Fla. Stat. § 768.0427</p>
 <p><strong>Verified through:</strong> [the date you checked], on the Florida Legislature's statutes site</p>
 </div>
-<div class="panel" id="pn4_1" role="region" aria-labelledby="db4_1" hidden><h3>I'm stuck</h3>
+<div class="panel" id="pn5_1" role="region" aria-labelledby="db5_1" hidden><h3>I'm stuck</h3>
 <ul><li><strong>No Source Log yet?</strong> Add a section with the exact heading <strong>Source Log</strong> and a table with the five columns above, as on <strong>Think Like a Lawyer: Check Every Source</strong>.</li><li><strong>Didn't open the original?</strong> Write <strong>No</strong> under Original opened? and <strong>?</strong> where you can't fill a column. Check it later with the four-step routine.</li><li><strong>Still stuck?</strong> Message your program manager.</li></ul>
 </div>
 </div>
+</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-5-source-log.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-5-source-log.gif" data-gif="thd-litigation-p1-04-doc/step-5-source-log.gif" data-png="thd-litigation-p1-04-doc/step-5-source-log.png" width="420" height="270" alt="Animated mockup: a new row is filled in the Source Log table. Claim: Florida juries now hear what was actually paid for past medical care. Where I found it: a law-firm blog (defense side). Original opened?: Yes. Citation: Fla. Stat. § 768.0427. Verified through: [the date you checked], on the Florida Legislature&#x27;s statutes site."></picture><button type="button" class="gifbtn">Pause animation</button></figure>
+</div>
 </section>
-<section class="slide" tabindex="0" aria-labelledby="h5" hidden>
-<div class="top"><p class="eyebrow">Step 6 of 7 · Check</p><p class="count" aria-hidden="true">6 of 8</p></div>
-<h2 id="h5" tabindex="-1">Check your work</h2>
+<section class="slide" tabindex="0" aria-labelledby="h6" hidden>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">7 of 9</p></div>
+<h2 id="h6" tabindex="-1">Check your work</h2>
 <p class="lede">Optional. Not graded, and nothing is saved here. Tick each one that's true of your section.</p>
 <fieldset class="selfcheck" data-done="All six checked. Your section is ready."><legend>My Apply It: Economic Damages section…</legend><ul class="cks">
 <li><label><input type="checkbox"> <span>Every finding has its own <strong>Who says so:</strong> line.</span></label></li>
@@ -283,33 +322,37 @@ The other side would ask:</pre><div class="row"><button type="button" class="btn
 <li><label><input type="checkbox"> <span>My Source Log has a row for each claim I relied on.</span></label></li>
 </ul><p class="status"></p></fieldset>
 <div class="discs">
-<button type="button" class="disc" id="db5_0" aria-expanded="false" aria-controls="pn5_0">I can't tick one</button>
+<button type="button" class="disc" id="db6_0" aria-expanded="false" aria-controls="pn6_0">I can't tick one</button>
 </div><div class="panels" role="group" aria-label="Help panels">
-<div class="panel" id="pn5_0" role="region" aria-labelledby="db5_0" hidden><h3>I can't tick one</h3>
+<div class="panel" id="pn6_0" role="region" aria-labelledby="db6_0" hidden><h3>I can't tick one</h3>
 <ul><li><strong>A Who says so you can't fill?</strong> Write <strong>?</strong> and log it. That counts.</li><li><strong>A question that isn't about your state?</strong> Start it with "Does my state ___?" or "How does my state ___?"</li><li><strong>Still stuck?</strong> Message your program manager.</li></ul>
 </div>
 </div>
 </section>
-<section class="slide" tabindex="0" aria-labelledby="h6" hidden>
-<div class="top"><p class="eyebrow">Step 7 of 7 · Save</p><p class="count" aria-hidden="true">7 of 8</p></div>
-<h2 id="h6" tabindex="-1">Save it: here's where it goes</h2>
+<section class="slide" tabindex="0" aria-labelledby="h7" hidden>
+<div class="top"><p class="eyebrow">Add to your research doc</p><p class="count" aria-hidden="true">8 of 9</p></div>
+<h2 id="h7" tabindex="-1">Save it: here's where it goes</h2>
 <p class="lede">Save your research doc. This section becomes your economic damages questions in your <strong>Questions for My State</strong>.</p>
-<ol class="steps arrows" style="--cols:3">
+<div class="withmedia"><div class="wm-main">
+<ol class="steps" style="--cols:1">
 <li class="step"><h3>This page</h3><p>You write <strong>Apply It: Economic Damages</strong>.</p></li>
 <li class="step"><h3>Put It All Together</h3><p>On <strong>Put It All Together: Your Questions for My State</strong>, it becomes the <strong>Economic</strong> part: your Question for my state lines and The other side would ask line.</p></li>
 <li class="step"><h3>End of the project</h3><p>You submit your <strong>Questions for My State</strong> on the project page.</p></li>
 </ol>
+</div>
+<figure class="media"><picture><source srcset="thd-litigation-p1-04-doc/step-6-save.png" media="(prefers-reduced-motion: reduce)"><img src="thd-litigation-p1-04-doc/step-6-save.gif" data-gif="thd-litigation-p1-04-doc/step-6-save.gif" data-png="thd-litigation-p1-04-doc/step-6-save.png" width="420" height="270" alt="Animated mockup: the research doc&#x27;s status line changes from Saving to Saved to Drive."></picture><button type="button" class="gifbtn">Pause animation</button></figure>
+</div>
 </section>
-<section class="slide" tabindex="0" aria-labelledby="h7" hidden>
-<div class="top"><p class="eyebrow">Medical Bills: What Florida Changed</p><p class="count" aria-hidden="true">8 of 8</p></div>
-<h2 id="h7" tabindex="-1">Your section is in your doc</h2>
+<section class="slide" tabindex="0" aria-labelledby="h8" hidden>
+<div class="top"><p class="eyebrow">Medical Bills: What Florida Changed</p><p class="count" aria-hidden="true">9 of 9</p></div>
+<h2 id="h8" tabindex="-1">Your section is in your doc</h2>
 <ul class="endlist"><li>Your research doc has an <strong>Apply It: Economic Damages</strong> section.</li><li>Every claim has a Who says so line and a Source Log row.</li><li>Next: scroll down to see what's next.</li></ul>
 <p class="hint">This activity isn't graded, and nothing is saved here. Keep scrolling on the page below the activity.</p>
 </section>
 <nav class="nav" aria-label="Slides">
 <div class="progress" aria-hidden="true"><span></span></div>
 <button type="button" class="navbtn" id="prev">← Back</button>
-<div class="dots"><button type="button" class="dot" aria-label="Go to slide 1: Open your research doc"></button><button type="button" class="dot" aria-label="Go to slide 2: Add the heading"></button><button type="button" class="dot" aria-label="Go to slide 3: Paste the lines"></button><button type="button" class="dot" aria-label="Go to slide 4: Fill in each line"></button><button type="button" class="dot" aria-label="Go to slide 5: Add a Source Log row for every claim"></button><button type="button" class="dot" aria-label="Go to slide 6: Check your work"></button><button type="button" class="dot" aria-label="Go to slide 7: Save it: here&#x27;s where it goes"></button><button type="button" class="dot" aria-label="Go to slide 8: Your section is in your doc"></button></div>
+<div class="dots"><button type="button" class="dot" aria-label="Go to slide 1: What you learned"></button><button type="button" class="dot" aria-label="Go to slide 2: Open your research doc"></button><button type="button" class="dot" aria-label="Go to slide 3: Add the heading"></button><button type="button" class="dot" aria-label="Go to slide 4: Paste the lines"></button><button type="button" class="dot" aria-label="Go to slide 5: Fill in each line"></button><button type="button" class="dot" aria-label="Go to slide 6: Add a Source Log row for every claim"></button><button type="button" class="dot" aria-label="Go to slide 7: Check your work"></button><button type="button" class="dot" aria-label="Go to slide 8: Save it: here&#x27;s where it goes"></button><button type="button" class="dot" aria-label="Go to slide 9: Your section is in your doc"></button></div>
 <button type="button" class="navbtn next" id="next">Next →</button>
 </nav>
 </div>
@@ -330,7 +373,7 @@ function motion(){if(RM)return false;if(!animOn){animOn=true;root.classList.add(
 function restart(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}
 // Safety net: every entrance ends by ~1.9 s; dropping .play at 2.4 s guarantees the end state even if animations never tick.
 function play(s){restart(s,'play');clearTimeout(s._end);s._end=setTimeout(function(){s.classList.remove('play');},2400);}
-var SEL='.copybox,.tips li,fieldset.selfcheck,.discs,.top,h2,.lede,.card,.step,.side,thead,tbody tr,.facts li,fieldset.q,.write label,.write textarea,.write .row,.ex,.endlist li,.hint,.note,.modes,.cmp-row,.cap';
+var SEL='.rcp li,.useband,.media,.copybox,.tips li,fieldset.selfcheck,.discs,.top,h2,.lede,.card,.step,.side,thead,tbody tr,.facts li,fieldset.q,.write label,.write textarea,.write .row,.ex,.endlist li,.hint,.note,.modes,.cmp-row,.cap';
 slides.forEach(function(s){var k=0;[].slice.call(s.querySelectorAll(SEL)).forEach(function(el){el.classList.add('rv');el.style.setProperty('--d',Math.min(k++,12));});});
 [].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){el.setAttribute('data-fin',el.textContent);});
 function countUp(s){
@@ -414,6 +457,18 @@ function doCopy(t,selectIt,set,who){
     if(open){if(motion())restart(p,'in');if(p.offsetTop<box.scrollTop||p.offsetTop+p.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=p.offsetTop;}
     // The panel area scrolls inside the slide; it is keyboard-scrollable while anything is open.
     if(box.querySelector('.panel:not([hidden])'))box.setAttribute('tabindex','0');else box.removeAttribute('tabindex');
+  });
+});
+// Mockup GIFs: Pause/Play swaps the animated GIF for its static PNG (WCAG 2.2.2). Under reduced
+// motion the <picture> source already shows the PNG, so they start paused.
+[].slice.call(document.querySelectorAll('.media')).forEach(function(f){
+  var img=f.querySelector('img'),btn=f.querySelector('.gifbtn'),playing=!RM;
+  function label(){btn.textContent=playing?'Pause animation':'Play animation';}
+  label();
+  btn.addEventListener('click',function(){
+    playing=!playing;
+    [].slice.call(f.querySelectorAll('source')).forEach(function(x){x.parentNode.removeChild(x);});
+    img.src=img.getAttribute(playing?'data-gif':'data-png');label();
   });
 });
 [].slice.call(document.querySelectorAll('fieldset.selfcheck')).forEach(function(fs){
