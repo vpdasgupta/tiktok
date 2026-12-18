@@ -87,7 +87,51 @@ fieldset.q legend{font-size:17.5px;line-height:1.4;font-weight:700;padding:0 4px
 .dot::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #6B625C}
 .dot[aria-current="step"]::before{background:var(--orange);border-color:var(--ink);width:16px;height:16px}
 button:focus-visible,textarea:focus-visible,.slide:focus-visible{outline:3px solid #1A5FB4;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* compare (bars) */
+.cmp{margin:0}
+.modes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.mlabel{margin:0 4px 0 0;font-weight:700;font-size:17px}
+.mode{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #8A7F78;background:#fff;color:var(--ink);cursor:pointer}
+.mode:hover{border-color:var(--rust);background:var(--panel)}
+.mode[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mode[aria-pressed="true"]::before{content:"✓ " / "";}
+.bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmp-row{display:grid;grid-template-columns:340px 1fr 130px;align-items:center;gap:18px;padding:10px 14px;border:3px solid transparent;border-radius:10px;transition:border-color .35s cubic-bezier(.2,.7,.2,1),background-color .35s cubic-bezier(.2,.7,.2,1)}
+.cmp-row.on{border-color:var(--ink);background:var(--panel)}
+.blab{margin:0;font-size:18px;font-weight:700;line-height:1.3}
+.tag{display:block;width:max-content;margin:5px 0 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
+.cmp-row:not(.on) .tag{visibility:hidden}
+.track{height:32px;border-radius:7px;background:#F4EEEA}
+.bar{display:block;height:100%;width:var(--w);min-width:8px;background:var(--orange);border:2px solid var(--ink);border-radius:7px;transform-origin:left center;transition:background-color .35s}
+.bar.hatch{background:repeating-linear-gradient(135deg,var(--orange) 0 8px,#fff 8px 13px)}
+.cmp.has-modes .cmp-row:not(.on) .bar{background-color:#FCD9C2}
+.cmp.has-modes .cmp-row:not(.on) .bar.hatch{background:repeating-linear-gradient(135deg,#FCD9C2 0 8px,#fff 8px 13px)}
+.bval{margin:0;font-size:24px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.cap{margin:12px 0 0;font-size:18px;line-height:1.45;color:var(--body);padding:10px 14px;border-left:5px solid var(--ink);background:#F7F4F2;border-radius:6px}
+.cap[hidden]{display:none}
+.extra{margin:14px 0 0}
+/* progress line */
+.progress{position:absolute;left:0;right:0;top:-1px;height:4px}
+.progress span{display:block;height:100%;width:0;background:var(--orange)}
+/* motion: only when JS adds .anim (never with reduced motion); end state is the default */
+@keyframes rv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes ring{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes draw{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fbin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes settle{0%{transform:scale(.96)}100%{transform:scale(1)}}
+.anim .slide.play .rv{animation:rv .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms)}
+.anim .slide.play .step::before{animation:pop .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 160ms)}
+.anim .slide.play .steps.arrows .step:not(:last-child)::after{animation:draw .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 320ms)}
+.anim .slide.play .bar{animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 70ms + 180ms)}
+.anim .fb.in,.anim .cap.in{animation:fbin .35s cubic-bezier(.2,.7,.2,1)}
+.anim .cmp-row.on .tag{animation:fbin .3s cubic-bezier(.2,.7,.2,1)}
+.anim .opt.settle,.anim .mode.settle{animation:settle .3s cubic-bezier(.2,.7,.2,1)}
+.anim .dot.pulse[aria-current="step"]::before{animation:ring .5s cubic-bezier(.2,.7,.2,1)}
+.anim .dot::before{transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.anim .progress span{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -162,6 +206,7 @@ button:focus-visible,textarea:focus-visible,.slide:focus-visible{outline:3px sol
 <p class="hint">This activity isn't graded, and nothing is saved here. Keep scrolling on the page below the activity.</p>
 </section>
 <nav class="nav" aria-label="Slides">
+<div class="progress" aria-hidden="true"><span></span></div>
 <button type="button" class="navbtn" id="prev">← Back</button>
 <div class="dots"><button type="button" class="dot" aria-label="Go to slide 1: Losses with a receipt"></button><button type="button" class="dot" aria-label="Go to slide 2: Two changes to medical-bill evidence"></button><button type="button" class="dot" aria-label="Go to slide 3: Two things to find in the statute"></button><button type="button" class="dot" aria-label="Go to slide 4: Three checks before you write any results claim"></button><button type="button" class="dot" aria-label="Go to slide 5: Check the terms"></button><button type="button" class="dot" aria-label="Go to slide 6: You know the fight over medical bills"></button></div>
 <button type="button" class="navbtn next" id="next">Next →</button>
@@ -174,33 +219,58 @@ button:focus-visible,textarea:focus-visible,.slide:focus-visible{outline:3px sol
 var slides=[].slice.call(document.querySelectorAll('.slide'));
 var dots=[].slice.call(document.querySelectorAll('.dot'));
 var prev=document.getElementById('prev'),next=document.getElementById('next'),live=document.getElementById('live');
-var cur=0;
+var bar=document.querySelector('.progress span');
+var cur=0,root=document.documentElement;
+// Motion: content is fully visible by default. JS adds .anim (never under reduced motion);
+// a slide animates only while it has .play. Deep links (#s=N) open at the end state.
+var RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var animOn=false;
+function motion(){if(RM)return false;if(!animOn){animOn=true;root.classList.add('anim');}return true;}
+function restart(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}
+// Safety net: every entrance ends by ~1.9 s; dropping .play at 2.4 s guarantees the end state even if animations never tick.
+function play(s){restart(s,'play');clearTimeout(s._end);s._end=setTimeout(function(){s.classList.remove('play');},2400);}
+var SEL='.top,h2,.lede,.card,.step,.side,thead,tbody tr,.facts li,fieldset.q,.write label,.write textarea,.write .row,.ex,.endlist li,.hint,.note,.modes,.cmp-row,.cap';
+slides.forEach(function(s){var k=0;[].slice.call(s.querySelectorAll(SEL)).forEach(function(el){el.classList.add('rv');el.style.setProperty('--d',Math.min(k++,12));});});
+[].slice.call(document.querySelectorAll('[data-count]')).forEach(function(el){el.setAttribute('data-fin',el.textContent);});
+function countUp(s){
+  [].slice.call(s.querySelectorAll('[data-count]')).forEach(function(el){
+    var to=+el.getAttribute('data-count'),pre=el.getAttribute('data-pre')||'',fin=el.getAttribute('data-fin'),dur=900,t0=null;
+    if(el._raf)cancelAnimationFrame(el._raf);clearTimeout(el._to);
+    function fmt(v){return pre+Math.round(v).toLocaleString('en-US');}
+    function stepf(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=p<1?fmt(to*e):fin;if(p<1)el._raf=requestAnimationFrame(stepf);}
+    el.textContent=fmt(0);el._raf=requestAnimationFrame(stepf);
+    el._to=setTimeout(function(){cancelAnimationFrame(el._raf);el.textContent=fin;},dur+400);
+  });
+}
 function say(t){live.textContent='';setTimeout(function(){live.textContent=t;},50);}
 function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/730);document.documentElement.style.setProperty('--scale',Math.min(s,1.5));}
 window.addEventListener('resize',fit);fit();
-function show(i,announce){
+function show(i,announce,animate){
   i=Math.max(0,Math.min(slides.length-1,i));cur=i;
   slides.forEach(function(s,k){s.hidden=k!==i;});
   dots.forEach(function(d,k){if(k===i)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});
   prev.setAttribute('aria-disabled',i===0?'true':'false');
   next.setAttribute('aria-disabled',i===slides.length-1?'true':'false');
+  if(bar)bar.style.width=((i+1)/slides.length*100)+'%';
+  if(animate&&motion()){play(slides[i]);restart(dots[i],'pulse');countUp(slides[i]);}
+  else slides[i].classList.remove('play');
   if(announce)say('Slide '+(i+1)+' of '+slides.length+': '+slides[i].querySelector('h2').textContent);
   var ae=document.activeElement;if(ae&&ae!==document.body&&ae.closest('.slide')&&ae.closest('.slide').hidden)slides[i].querySelector('h2').focus();
 }
-prev.addEventListener('click',function(){if(cur>0)show(cur-1,true);});
-next.addEventListener('click',function(){if(cur<slides.length-1)show(cur+1,true);});
-dots.forEach(function(d,k){d.addEventListener('click',function(){show(k,true);slides[k].querySelector('h2').focus();});});
+prev.addEventListener('click',function(){if(cur>0)show(cur-1,true,true);});
+next.addEventListener('click',function(){if(cur<slides.length-1)show(cur+1,true,true);});
+dots.forEach(function(d,k){d.addEventListener('click',function(){show(k,true,true);slides[k].querySelector('h2').focus();});});
 document.addEventListener('keydown',function(e){
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.target.closest&&e.target.closest('textarea,input'))return;
-  if(e.key==='ArrowRight'){e.preventDefault();show(cur+1,true);}
-  if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1,true);}
+  if(e.key==='ArrowRight'){e.preventDefault();if(cur<slides.length-1)show(cur+1,true,true);}
+  if(e.key==='ArrowLeft'){e.preventDefault();if(cur>0)show(cur-1,true,true);}
 });
 var x0=null;
 var cv=document.querySelector('.canvas');
 cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||e.target.closest('textarea,input,table,button'))return;x0=e.clientX;});
 cv.addEventListener('pointercancel',function(){x0=null;});
-cv.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1),true);});
+cv.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60){var j=cur+(dx<0?1:-1);if(j>=0&&j<slides.length)show(j,true,true);}});
 [].slice.call(document.querySelectorAll('fieldset.q')).forEach(function(fs){
   var a=+fs.dataset.a,why=fs.dataset.why,fb=fs.querySelector('.fb');
   var opts=[].slice.call(fs.querySelectorAll('.opt'));
@@ -208,7 +278,19 @@ cv.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX
     opts.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
     if(k===a){fb.className='fb ok';fb.innerHTML='✓ <strong>Correct.</strong> '+why;}
     else{fb.className='fb no';fb.innerHTML='✗ <strong>Not quite.</strong> The answer is <strong>'+opts[a].textContent+'</strong>. '+why;}
+    if(motion()){restart(b,'settle');restart(fb,'in');}
     say(fb.textContent);
+  });});
+});
+[].slice.call(document.querySelectorAll('.cmp')).forEach(function(c){
+  var btns=[].slice.call(c.querySelectorAll('.mode')),rows=[].slice.call(c.querySelectorAll('.cmp-row')),caps=[].slice.call(c.querySelectorAll('.cap'));
+  btns.forEach(function(b,k){b.addEventListener('click',function(){
+    btns.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
+    var on=b.getAttribute('data-on').split(' ');
+    rows.forEach(function(r){r.classList.toggle('on',on.indexOf(r.getAttribute('data-key'))>-1);});
+    caps.forEach(function(p,j){p.hidden=j!==k;});
+    if(motion()){restart(b,'settle');restart(caps[k],'in');}
+    say(caps[k].textContent);
   });});
 });
 [].slice.call(document.querySelectorAll('.write')).forEach(function(w){
@@ -218,13 +300,13 @@ cv.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX
     function set(m){st.textContent=m;say(m);}
     if(!t){set('Write your line first, then copy it.');return;}
     function done(){set('Copied. Paste it into your research doc.');}
-    function fallback(){ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}set(ok?'Copied. Paste it into your research doc.':'Couldn\u2019t copy automatically. Your text is selected: press Ctrl+C (Cmd+C on Mac).');}
+    function fallback(){ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}set(ok?'Copied. Paste it into your research doc.':'Couldn’t copy automatically. Your text is selected: press Ctrl+C (Cmd+C on Mac).');}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}
     else{fallback();}
   });
   w.querySelector('.useex').addEventListener('click',function(){ta.value=w.dataset.example;st.textContent='Example added. Edit it to make it yours.';say(st.textContent);ta.focus();});
 });
-var m=location.hash.match(/s=(\d+)/);show(m?+m[1]-1:0,false);
+var m=location.hash.match(/s=(\d+)/);show(m?+m[1]-1:0,false,!m);
 })();
 </script>
 </body>
